@@ -1,130 +1,174 @@
-import SEO from '../components/layout/SEO'
-import AdPlaceholder from '../components/layout/AdPlaceholder'
-import { Sparkles, Shield, Zap, Globe, CheckCircle2, Lock, FileSpreadsheet, FileText, Image as ImageIcon } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { Sparkles, ShieldCheck, Cpu, HeartHandshake, FileText, Image as ImageIcon, Code2, Mail, BookOpen } from 'lucide-react'
+import SEO from '../components/layout/SEO'
 
 export default function About() {
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'AboutPage',
-    name: 'About OmniTasker',
-    url: 'https://omnitasker.co.in/about',
-    description: 'Learn about OmniTasker - A Free Online Utility & File Converter Tool Hub offering 100% private in-browser tools.',
-  }
+  const schemas = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'AboutPage',
+      name: 'About OmniTasker',
+      url: 'https://omnitasker.co.in/about',
+      description:
+        'Learn who runs OmniTasker, why all 12 utilities are free, and how browser-based processing protects Indian students, job applicants, and professionals.',
+      inLanguage: 'en-IN',
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://omnitasker.co.in/' },
+        { '@type': 'ListItem', position: 2, name: 'About OmniTasker', item: 'https://omnitasker.co.in/about' },
+      ],
+    },
+  ]
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-fade-in text-slate-300">
       <SEO
-        title="About OmniTasker – Free Online Utility & File Converter Tool Hub"
-        description="OmniTasker is a 100% free online utility and file converter hub. Convert PDF to Word, Word to PDF, Excel to PDF, resize exam photos, and format JSON with zero server uploads."
+        title="About OmniTasker – Mission, How Our Tools Work & Why They Are Free"
+        description="Meet OmniTasker: an independent browser-based utility hub built for Indian students, competitive exam applicants, small businesses, and developers. Learn how our zero-upload architecture works."
         canonicalPath="/about"
-        schema={schema}
+        schema={schemas}
       />
 
-      {/* Header */}
-      <div className="space-y-4 mb-10 text-center sm:text-left">
-        <div className="inline-flex w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-emerald-500 items-center justify-center text-white shadow-lg shadow-brand-500/20">
+      <header className="space-y-4 mb-10 text-center sm:text-left">
+        <div className="inline-flex w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-emerald-500 items-center justify-center text-white shadow-lg">
           <Sparkles className="w-6 h-6" />
         </div>
         <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-100 tracking-tight">
           About <span className="gradient-text">OmniTasker</span>
         </h1>
         <p className="text-slate-400 text-sm sm:text-base max-w-2xl leading-relaxed">
-          Your free, private, all-in-one online utility and document conversion platform.
+          Practical, privacy-first browser utilities built for Indian students, job applicants, small businesses, and everyday web users.
         </p>
-      </div>
+      </header>
 
-      <div className="glass-card p-6 sm:p-10 space-y-8 border border-white/10 text-xs sm:text-sm leading-relaxed">
-        {/* Mission Statement */}
+      <div className="glass-card p-6 sm:p-10 space-y-8 border border-white/10 text-sm leading-relaxed">
         <section className="space-y-3">
           <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-100">
-            What is OmniTasker?
+            Who runs OmniTasker?
           </h2>
           <p>
-            <strong>OmniTasker</strong> (omnitasker.co.in) is a free web-based utility hub built to simplify everyday digital tasks. Whether you need to convert an Excel spreadsheet into a presentation-ready PDF, transform a PDF into an editable Word document, resize photos for government exam portals, remove image backgrounds, or validate developer JSON code, OmniTasker delivers fast, professional results in seconds.
+            <strong>OmniTasker</strong> (omnitasker.co.in) is built and maintained independently by the <strong>OmniTasker Team</strong>, a small India-based web engineering initiative focused on straightforward, everyday digital utilities. We started the project after seeing friends, younger siblings, and college students struggle repeatedly with the same headaches: cyber cafés charging for basic 20 KB photo resizes, free converter websites demanding credit cards after two downloads, and people having to upload sensitive Aadhaar, PAN, and marksheet scans to unknown overseas servers.
           </p>
           <p>
-            Unlike other conversion websites that force users to register, pay expensive monthly subscriptions, or wait in slow upload queues, every tool on OmniTasker is <strong>100% free and requires no sign-up or registration</strong>.
+            Rather than building yet another login-gated cloud portal, we engineered a clean set of 12 fast browser tools paired with plain-English guides written specifically for Indian exams, office workflows, and small business needs.
           </p>
         </section>
 
-        {/* 3 Core Value Pillars */}
+        <section className="space-y-3 pt-4 border-t border-white/10">
+          <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-100">
+            Our mission
+          </h2>
+          <p>
+            Our mission is simple: <strong>make routine document and image tasks fast, private, and genuinely free without dark patterns</strong>. That means no surprise paywalls when you click Download, no forced email sign-ups, no "your file will be deleted in 1 hour" fine print, and clear honesty about tool limits and changing government exam notifications.
+          </p>
+        </section>
+
         <div className="grid sm:grid-cols-3 gap-4 pt-2">
-          <div className="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
+          <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/10 space-y-2.5">
             <div className="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
-              <Shield className="w-5 h-5" />
+              <ShieldCheck className="w-5 h-5" />
             </div>
-            <h3 className="font-bold text-slate-100 text-sm">100% In-Browser Privacy</h3>
+            <h3 className="font-bold text-slate-100 text-sm">Zero Server Uploads</h3>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Files never upload to external servers. Conversions run inside your device&apos;s browser memory, ensuring your confidential documents remain strictly yours.
+              Your documents, photos, signatures, and spreadsheets stay inside your browser tab memory. We have no backend file-storage bucket holding copies of your work.
             </p>
           </div>
-
-          <div className="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
+          <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/10 space-y-2.5">
             <div className="w-9 h-9 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center">
-              <Zap className="w-5 h-5" />
+              <Cpu className="w-5 h-5" />
             </div>
-            <h3 className="font-bold text-slate-100 text-sm">Instant Local Speed</h3>
+            <h3 className="font-bold text-slate-100 text-sm">Modern Web Engines</h3>
             <p className="text-xs text-slate-400 leading-relaxed">
-              No internet upload or download wait times. Processing is powered locally by modern browser APIs, delivering near-instant file outputs.
+              Tools run directly on your device using proven open libraries including PDF.js, pdf-lib, Mammoth, SheetJS, jsPDF, qrcode, and HTML5 Canvas.
             </p>
           </div>
-
-          <div className="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
+          <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/10 space-y-2.5">
             <div className="w-9 h-9 rounded-xl bg-pink-500/20 text-pink-400 flex items-center justify-center">
-              <Lock className="w-5 h-5" />
+              <HeartHandshake className="w-5 h-5" />
             </div>
-            <h3 className="font-bold text-slate-100 text-sm">Free Forever, No Watermarks</h3>
+            <h3 className="font-bold text-slate-100 text-sm">Built for Real Workflows</h3>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Enjoy unlimited file conversions with no hidden charges, trial periods, daily limits, or intrusive watermarks on your generated files.
+              Every tool is paired with practical en-IN guides, honest troubleshooting notes, and official links so you get things right on the first attempt.
             </p>
           </div>
         </div>
 
-        {/* Tool Categories Overview */}
+        <section className="space-y-3 pt-4 border-t border-white/10">
+          <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-100">
+            How our tools work under the hood
+          </h2>
+          <p>
+            When you open a tool page on OmniTasker, your browser downloads lightweight JavaScript instructions for that specific utility (we code-split each route so pages stay quick on 4G mobile data). When you pick a PDF, Excel sheet, Word file, or image, the browser reads it locally through standard Web APIs (<code className="text-xs bg-white/10 px-1.5 py-0.5 rounded">FileReader</code>, <code className="text-xs bg-white/10 px-1.5 py-0.5 rounded">Canvas</code>, and <code className="text-xs bg-white/10 px-1.5 py-0.5 rounded">Blob</code>), executes the conversion or compression on your device CPU, and saves the result directly to your Downloads folder.
+          </p>
+          <p>
+            Because your file never travels across the internet, processing is quick even on slow mobile connections—and you can double-check this yourself by toggling Airplane Mode after a tool page finishes loading.
+          </p>
+        </section>
+
+        <section className="space-y-3 pt-4 border-t border-white/10">
+          <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-100">
+            Why are all OmniTasker tools free?
+          </h2>
+          <p>
+            Client-side architecture drastically reduces our infrastructure costs because we do not pay for expensive cloud conversion servers or terabytes of temporary file storage. Hosting static files, keeping code up to date, and maintaining guides still requires time and domain/hosting expenses. To cover those costs while keeping every tool 100% free with no account walls or watermarks, we plan to display clearly labelled, non-intrusive ads through Google AdSense in content areas—never overlapping tool buttons and never scanning your local files.
+          </p>
+        </section>
+
         <section className="space-y-4 pt-4 border-t border-white/10">
           <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-100">
-            Our Core Tool Suites
+            What you will find on OmniTasker
           </h2>
-          <div className="grid sm:grid-cols-2 gap-4">
-            <div className="p-4 rounded-xl bg-slate-900/60 border border-white/5 space-y-2">
-              <div className="flex items-center gap-2 text-brand-400 font-semibold text-sm">
+          <div className="grid sm:grid-cols-3 gap-4 text-xs text-slate-400">
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-white/10 space-y-2">
+              <div className="flex items-center gap-2 text-brand-300 font-semibold text-sm">
                 <FileText className="w-4 h-4" />
-                <span>PDF &amp; Document Converters</span>
+                <span>PDF &amp; Documents</span>
               </div>
-              <p className="text-xs text-slate-400">
-                High-fidelity converters including <strong>PDF to Word (.docx)</strong>, <strong>Word to PDF</strong>, <strong>Excel to PDF (.xlsx / .csv)</strong>, PDF Merger, and PDF Compressor.
-              </p>
+              <p>PDF to Word, Word to PDF, Excel/CSV to PDF, Images to PDF Maker, PDF Compressor, and Merge PDF.</p>
             </div>
-
-            <div className="p-4 rounded-xl bg-slate-900/60 border border-white/5 space-y-2">
-              <div className="flex items-center gap-2 text-emerald-400 font-semibold text-sm">
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-white/10 space-y-2">
+              <div className="flex items-center gap-2 text-emerald-300 font-semibold text-sm">
                 <ImageIcon className="w-4 h-4" />
-                <span>Exam Photo &amp; Image Tools</span>
+                <span>Exam &amp; Image Tools</span>
               </div>
-              <p className="text-xs text-slate-400">
-                Official 1-click photo and signature resizer for Indian government exams (UPSC, SSC, GATE, IBPS, NEET), AI background remover, and KB image compressor.
-              </p>
+              <p>Govt Exam Photo &amp; Signature Resizer (UPSC, SSC, GATE, IBPS, NEET), Custom Image Resizer, Background Remover, and KB Compressor.</p>
             </div>
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-white/10 space-y-2">
+              <div className="flex items-center gap-2 text-indigo-300 font-semibold text-sm">
+                <Code2 className="w-4 h-4" />
+                <span>Utility &amp; Guides</span>
+              </div>
+              <p>Permanent UPI/WiFi/URL QR Generator, local JSON Formatter &amp; Validator, and 20 practical guides inside our Blog.</p>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-3 pt-2">
+            <Link to="/blog" className="btn-secondary text-xs">
+              <BookOpen className="w-4 h-4" />
+              <span>Browse 20 Practical Guides</span>
+            </Link>
+            <Link to="/contact" className="btn-primary text-xs">
+              <Mail className="w-4 h-4" />
+              <span>Contact the Team</span>
+            </Link>
           </div>
         </section>
 
-        {/* Support & Contact */}
-        <section className="space-y-3 pt-4 border-t border-white/10">
-          <h2 className="font-display text-xl font-bold text-slate-100">
-            Have Questions or Need Help?
+        <section className="space-y-2 pt-4 border-t border-white/10">
+          <h2 className="font-display text-lg font-bold text-slate-100">
+            Reach us directly
           </h2>
-          <p className="text-xs sm:text-sm text-slate-400">
-            We are dedicated to maintaining a reliable, clean, and helpful suite of utilities. If you experience an issue or have a tool suggestion, reach out directly at{' '}
+          <p className="text-slate-400">
+            Spotted a bug, outdated exam notice link, or tool idea? Email us at{' '}
             <a href="mailto:omnitasker98@gmail.com" className="text-brand-400 hover:underline font-mono">
               omnitasker98@gmail.com
             </a>{' '}
-            or visit our <Link to="/contact" className="text-emerald-400 hover:underline">Contact Us</Link> page.
+            or use the form on our <Link to="/contact" className="text-emerald-400 hover:underline">Contact page</Link>. We read every message and normally reply within 24–48 hours on working days.
           </p>
         </section>
       </div>
-
-      <AdPlaceholder slot="leaderboard" className="mt-12" />
     </div>
   )
 }

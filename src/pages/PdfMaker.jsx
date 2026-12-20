@@ -14,9 +14,9 @@ import {
 } from 'lucide-react'
 import FileUploader from '../components/ui/FileUploader'
 import Button from '../components/ui/Button'
-import AdPlaceholder from '../components/layout/AdPlaceholder'
 import SEO from '../components/layout/SEO'
-import FaqSection from '../components/ui/FaqSection'
+import ToolEditorialContent from '../components/layout/ToolEditorialContent'
+import { getToolGuide, buildToolSchemas } from '../data/toolGuides'
 import { createPdfFromImages } from '../utils/pdfHelpers'
 import { downloadBlob } from '../utils/downloadHelper'
 import { formatBytes } from '../utils/imageCompressor'
@@ -119,25 +119,17 @@ export default function PdfMaker() {
     downloadBlob(createdBlob, safeName)
   }
 
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebApplication',
-    name: 'PDF Maker & Images to PDF Converter',
-    url: 'https://omnitasker.co.in/pdf-maker',
-    description: 'Convert JPG, PNG, and WebP images into a single organized PDF online for free. Custom margins and page sizes.',
-    applicationCategory: 'UtilityApplication',
-    operatingSystem: 'Any',
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
-  }
+  const guide = getToolGuide('pdf-maker')
+  const toolSchemas = buildToolSchemas(guide, 'PDF & Document Tools')
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-in">
       <SEO
-        title="PDF Maker Online Free – Convert Images to PDF (JPG PNG to PDF, A4)"
-        description="Create PDF from images online free. Combine multiple JPG, PNG, or WebP photos into a single organized PDF with A4 or Letter page size. Drag, reorder pages, and download instantly. No upload required."
-        keywords="pdf maker online free, jpg to pdf converter, images to pdf, png to pdf, create pdf from photos free, combine images into pdf, omnitasker pdf maker"
+        title={guide.title}
+        description={guide.description}
+        keywords={guide.keywords}
         canonicalPath="/pdf-maker"
-        schema={schema}
+        schema={toolSchemas}
       />
 
       {/* Header */}
@@ -161,8 +153,6 @@ export default function PdfMaker() {
           </div>
         </div>
       </div>
-
-      <AdPlaceholder slot="leaderboard" className="mb-6" />
 
       <div className="grid lg:grid-cols-12 gap-8">
         {/* Upload & Reordering Column */}
@@ -206,7 +196,7 @@ export default function PdfMaker() {
                         </span>
                         <img
                           src={item.dataUrl}
-                          alt="Thumbnail"
+                          alt={`Preview of page ${idx + 1}: ${item.name}`}
                           className="w-10 h-10 rounded-lg object-cover bg-black/40 border border-white/10"
                         />
                         <div className="truncate max-w-[180px] sm:max-w-xs">
@@ -416,8 +406,6 @@ export default function PdfMaker() {
                   <span className="font-mono">{formatBytes(createdBlob.size)}</span>
                 </div>
 
-                <AdPlaceholder slot="downloadZone" />
-
                 <Button
                   id="download-maker-pdf-btn"
                   variant="accent"
@@ -433,27 +421,7 @@ export default function PdfMaker() {
         </div>
       </div>
 
-      {/* SEO Content */}
-      <section className="mt-16 glass-card p-8 border border-white/10 space-y-4 text-slate-300 text-xs sm:text-sm leading-relaxed">
-        <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-100">
-          How to Merge Multiple Photos into a Clean PDF Document Online
-        </h2>
-        <p>
-          Whether filing medical insurance reimbursement claims, submitting university assignments, or compiling invoices for tax auditing, submitting loose image files (JPG or PNG) often leads to missing documents or disarranged sequences. Converting your images into a single paginated PDF document guarantees that all pages stay in exact order.
-        </p>
-        <p>
-          OmniTasker PDF Maker processes all file conversions client-side. Your sensitive photos, banking receipts, and identification cards are encoded locally without being sent across the web.
-        </p>
-      </section>
-
-      {/* FAQ Accordion */}
-      <FaqSection
-        items={PDF_MAKER_FAQS}
-        title="PDF Maker FAQs"
-        className="mt-12"
-      />
-
-      <AdPlaceholder slot="leaderboard" className="mt-12" />
+      <ToolEditorialContent guide={guide} />
     </div>
   )
 }

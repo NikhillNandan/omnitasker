@@ -11,9 +11,9 @@ import {
   CheckCircle,
 } from 'lucide-react'
 import Button from '../components/ui/Button'
-import AdPlaceholder from '../components/layout/AdPlaceholder'
 import SEO from '../components/layout/SEO'
-import FaqSection from '../components/ui/FaqSection'
+import ToolEditorialContent from '../components/layout/ToolEditorialContent'
+import { getToolGuide, buildToolSchemas } from '../data/toolGuides'
 import {
   validateJson,
   formatJson,
@@ -135,7 +135,7 @@ export default function JsonFormatter() {
     setRawInput(SAMPLE_JSON)
     try {
       setFormattedOutput(formatJson(SAMPLE_JSON, indent))
-    } catch {}
+    } catch { }
     showNotification('Sample JSON loaded')
   }
 
@@ -145,25 +145,17 @@ export default function JsonFormatter() {
     showNotification('Cleared all panes')
   }
 
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebApplication',
-    name: 'JSON Formatter & Validator',
-    url: 'https://omnitasker.co.in/json-formatter',
-    description: 'Format, validate, beautify, and minify JSON online for free. Dual-pane editor with instant syntax error detection.',
-    applicationCategory: 'DeveloperApplication',
-    operatingSystem: 'Any',
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
-  }
+  const guide = getToolGuide('json-formatter')
+  const toolSchemas = buildToolSchemas(guide, 'Developer Tools')
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-in">
       <SEO
-        title="JSON Formatter & Validator Online Free – Beautify, Minify & Validate JSON"
-        description="Format, validate, and inspect JSON online for free. Beautify minified JSON, minify large JSON, sort keys alphabetically, and detect syntax errors with line-accurate diagnostics. Dual-pane editor."
-        keywords="json formatter online free, json beautifier, json validator, prettify json, minify json online, json editor, format json online, validate json syntax, omnitasker json formatter"
+        title={guide.title}
+        description={guide.description}
+        keywords={guide.keywords}
         canonicalPath="/json-formatter"
-        schema={schema}
+        schema={toolSchemas}
       />
 
       {/* Header */}
@@ -231,7 +223,7 @@ export default function JsonFormatter() {
                 if (rawInput && validation.valid) {
                   try {
                     setFormattedOutput(formatJson(rawInput, val))
-                  } catch {}
+                  } catch { }
                 }
               }}
               className="bg-transparent text-slate-200 font-semibold focus:outline-none cursor-pointer"
@@ -283,11 +275,10 @@ export default function JsonFormatter() {
 
       {notification && (
         <div
-          className={`p-3 rounded-xl text-xs flex items-center gap-2 mb-4 animate-fade-in ${
-            notification.isErr
+          className={`p-3 rounded-xl text-xs flex items-center gap-2 mb-4 animate-fade-in ${notification.isErr
               ? 'bg-rose-500/15 border border-rose-500/30 text-rose-300'
               : 'bg-emerald-500/15 border border-emerald-500/30 text-emerald-300'
-          }`}
+            }`}
         >
           {notification.isErr ? <AlertCircle className="w-4 h-4 flex-shrink-0" /> : <CheckCircle className="w-4 h-4 flex-shrink-0" />}
           <span>{notification.text}</span>
@@ -331,7 +322,7 @@ export default function JsonFormatter() {
                 } else {
                   setFormattedOutput('')
                 }
-              } catch {}
+              } catch { }
             }}
             placeholder="Paste raw unformatted JSON string here…"
             spellCheck={false}
@@ -372,7 +363,6 @@ export default function JsonFormatter() {
       </div>
 
       {/* Download Zone Banner */}
-      <AdPlaceholder slot="downloadZone" className="my-6" />
 
       {/* JSON Stats Footer */}
       {stats && (
@@ -395,15 +385,7 @@ export default function JsonFormatter() {
         </div>
       )}
 
-      {/* 3-Question SEO FAQ Accordion */}
-      <FaqSection
-        items={JSON_FAQS}
-        title="JSON Formatting & Validation FAQs"
-        className="mt-12"
-      />
-
-      {/* AdSense Placement at Bottom */}
-      <AdPlaceholder slot="leaderboard" className="mt-10" />
+      <ToolEditorialContent guide={guide} />
     </div>
   )
 }

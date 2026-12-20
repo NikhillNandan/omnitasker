@@ -15,9 +15,9 @@ import {
 } from 'lucide-react'
 import FileUploader from '../components/ui/FileUploader'
 import Button from '../components/ui/Button'
-import AdPlaceholder from '../components/layout/AdPlaceholder'
 import SEO from '../components/layout/SEO'
-import FaqSection from '../components/ui/FaqSection'
+import ToolEditorialContent from '../components/layout/ToolEditorialContent'
+import { getToolGuide, buildToolSchemas } from '../data/toolGuides'
 import {
   compressCanvasToTargetKB,
   formatBytes,
@@ -244,25 +244,17 @@ export default function ResizeImage() {
     (p) => category === 'all' || p.category === category
   )
 
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebApplication',
-    name: 'Image Resizer & Dimensions Converter',
-    url: 'https://omnitasker.co.in/image-resizer',
-    description: 'Resize images to custom dimensions in pixels, cm, or inches online free. Convert JPG, PNG, and WebP with zero upload.',
-    applicationCategory: 'UtilityApplication',
-    operatingSystem: 'Any',
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
-  }
+  const guide = getToolGuide('image-resizer')
+  const toolSchemas = buildToolSchemas(guide, 'Image Tools')
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-in">
       <SEO
-        title="Image Resizer Online Free – Resize to Custom Pixels, CM, Inches (PNG, JPG, WebP)"
-        description="Resize images to any custom dimension in pixels, centimeters, or inches. Convert between JPG, PNG, and WebP. Lock aspect ratio, set exact width and height. Free online image resizer with no upload required."
-        keywords="image resizer online free, resize image to specific pixels, resize jpg online, convert image to 1080x1080, resize png without quality loss, custom image dimensions, omnitasker image resizer"
+        title={guide.title}
+        description={guide.description}
+        keywords={guide.keywords}
         canonicalPath="/image-resizer"
-        schema={schema}
+        schema={toolSchemas}
       />
 
       {/* Header */}
@@ -659,7 +651,6 @@ export default function ResizeImage() {
                       </div>
 
                       {/* Separated Safe Download Zone Banner */}
-                      <AdPlaceholder slot="downloadZone" />
 
                       {/* 1-Click Download Button */}
                       <Button
@@ -703,15 +694,7 @@ export default function ResizeImage() {
         </div>
       </div>
 
-      {/* 3-Question SEO FAQ Accordion */}
-      <FaqSection
-        items={RESIZE_FAQS}
-        title="Govt Exam Image & Signature Resizing FAQs"
-        className="mt-12"
-      />
-
-      {/* AdSense Placement at Bottom */}
-      <AdPlaceholder slot="leaderboard" className="mt-10" />
+      <ToolEditorialContent guide={guide} />
     </div>
   )
 }

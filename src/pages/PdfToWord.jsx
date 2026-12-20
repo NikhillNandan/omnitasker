@@ -12,9 +12,9 @@ import {
 } from 'lucide-react'
 import FileUploader from '../components/ui/FileUploader'
 import Button from '../components/ui/Button'
-import AdPlaceholder from '../components/layout/AdPlaceholder'
 import SEO from '../components/layout/SEO'
-import FaqSection from '../components/ui/FaqSection'
+import ToolEditorialContent from '../components/layout/ToolEditorialContent'
+import { getToolGuide, buildToolSchemas } from '../data/toolGuides'
 import { extractTextFromPdf } from '../utils/pdfTextExtractor'
 import { createDocxFromText } from '../utils/docxBuilder'
 import { downloadBlob } from '../utils/downloadHelper'
@@ -126,14 +126,17 @@ export default function PdfToWord() {
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
   }
 
+  const guide = getToolGuide('pdf-to-word')
+  const toolSchemas = buildToolSchemas(guide, 'PDF & Document Tools')
+
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-in">
       <SEO
-        title="PDF to Word Converter Online Free – Convert PDF to Editable .docx (No Upload)"
-        description="Convert PDF to Word (.docx) online for free. Extract text and headings from any PDF into an editable Microsoft Word document. 100% client-side — your file never leaves your browser. Works with UPSC, SSC, and legal PDFs."
-        keywords="pdf to word converter, convert pdf to docx online free, pdf to word free, pdf to editable word, extract text from pdf, omnitasker pdf to word, best pdf to word converter"
+        title={guide.title}
+        description={guide.description}
+        keywords={guide.keywords}
         canonicalPath="/pdf-to-word"
-        schema={schema}
+        schema={toolSchemas}
       />
 
       {/* Header */}
@@ -157,8 +160,6 @@ export default function PdfToWord() {
           </div>
         </div>
       </div>
-
-      <AdPlaceholder slot="leaderboard" className="mb-6" />
 
       <div className="grid lg:grid-cols-12 gap-8">
         {/* Upload & Options Column */}
@@ -258,8 +259,6 @@ export default function PdfToWord() {
             {/* Separated Safe Download Zone Banner */}
             {docxBlob && (
               <div className="pt-4 border-t border-white/10 space-y-4">
-                <AdPlaceholder slot="downloadZone" />
-
                 <Button
                   id="download-docx-btn"
                   variant="accent"
@@ -277,27 +276,7 @@ export default function PdfToWord() {
         </div>
       </div>
 
-      {/* SEO Instructional Content */}
-      <section className="mt-16 glass-card p-8 border border-white/10 space-y-4 text-slate-300 text-xs sm:text-sm leading-relaxed">
-        <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-100">
-          How to Convert PDF to Editable Word (.docx) Online Without Software
-        </h2>
-        <p>
-          Converting read-only PDF files into editable Microsoft Word (.docx) documents traditionally required commercial software installations or uploading confidential files to third-party conversion servers. OmniTasker delivers a faster, safer, and 100% browser-based alternative.
-        </p>
-        <p>
-          Our client-side conversion engine parses PDF text objects with Mozilla PDF.js, decodes font metrics, and structures paragraphs into official OpenXML schemas. Once generated, your .docx file opens natively in Microsoft Word, Google Docs, Apple Pages, and LibreOffice.
-        </p>
-      </section>
-
-      {/* FAQ Accordion */}
-      <FaqSection
-        items={PDF_TO_WORD_FAQS}
-        title="PDF to Word Conversion FAQs"
-        className="mt-12"
-      />
-
-      <AdPlaceholder slot="leaderboard" className="mt-12" />
+      <ToolEditorialContent guide={guide} />
     </div>
   )
 }

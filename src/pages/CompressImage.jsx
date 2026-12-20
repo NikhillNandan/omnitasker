@@ -2,9 +2,9 @@ import { useState, useCallback } from 'react'
 import { Sliders, Download, CheckCircle, RefreshCw, Image as ImageIcon } from 'lucide-react'
 import FileUploader from '../components/ui/FileUploader'
 import Button from '../components/ui/Button'
-import AdPlaceholder from '../components/layout/AdPlaceholder'
 import SEO from '../components/layout/SEO'
-import FaqSection from '../components/ui/FaqSection'
+import ToolEditorialContent from '../components/layout/ToolEditorialContent'
+import { getToolGuide, buildToolSchemas } from '../data/toolGuides'
 import { compressImage, formatBytes } from '../utils/imageCompressor'
 import { downloadBlob } from '../utils/downloadHelper'
 
@@ -97,25 +97,17 @@ export default function CompressImage() {
     ? Math.max(0, Math.round((1 - result.compressedSize / result.originalSize) * 100))
     : null
 
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebApplication',
-    name: 'Image Compressor & KB Reducer',
-    url: 'https://omnitasker.co.in/compress-image',
-    description: 'Compress PNG, JPG, and WebP images to 20KB, 50KB, 100KB online for free. 100% private in-browser compression.',
-    applicationCategory: 'UtilityApplication',
-    operatingSystem: 'Any',
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
-  }
+  const guide = getToolGuide('compress-image')
+  const toolSchemas = buildToolSchemas(guide, 'Image Tools')
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-in">
       <SEO
-        title="Image Compressor Online Free – Compress PNG, JPG, WebP Under 20KB 50KB 100KB"
-        description="Compress images online for free to any KB target. Reduce PNG, JPG, and WebP file size under 20KB, 50KB, 100KB, or 200KB without losing quality. Perfect for government portals, email attachments, and web uploads."
-        keywords="image compressor online free, compress png to 20kb, reduce jpg file size, compress image under 50kb, compress photo for government portal, tinypng alternative free, compress webp online, omnitasker image compressor"
+        title={guide.title}
+        description={guide.description}
+        keywords={guide.keywords}
         canonicalPath="/compress-image"
-        schema={schema}
+        schema={toolSchemas}
       />
 
       {/* Header */}
@@ -259,7 +251,6 @@ export default function CompressImage() {
                 </div>
               </div>
 
-              <AdPlaceholder slot="downloadZone" />
 
               <Button
                 id="download-compressed-btn"
@@ -305,7 +296,7 @@ export default function CompressImage() {
                   <div className="flex-1 relative rounded-xl overflow-hidden bg-black/40 flex items-center justify-center min-h-[260px] p-2">
                     <img
                       src={original.dataUrl}
-                      alt="Original"
+                      alt="Original uncompressed image preview"
                       className="max-h-[240px] max-w-full object-contain rounded-lg"
                     />
                   </div>
@@ -323,7 +314,7 @@ export default function CompressImage() {
                     {result ? (
                       <img
                         src={result.objectUrl || result.dataUrl}
-                        alt="Compressed"
+                        alt="Compressed image preview"
                         className="max-h-[240px] max-w-full object-contain rounded-lg shadow-lg"
                       />
                     ) : (
@@ -339,15 +330,7 @@ export default function CompressImage() {
         </div>
       </div>
 
-      {/* 3-Question SEO FAQ Accordion */}
-      <FaqSection
-        items={COMPRESS_FAQS}
-        title="Image Compression FAQs"
-        className="mt-12"
-      />
-
-      {/* AdSense Placement at Bottom */}
-      <AdPlaceholder slot="leaderboard" className="mt-10" />
+      <ToolEditorialContent guide={guide} />
     </div>
   )
 }

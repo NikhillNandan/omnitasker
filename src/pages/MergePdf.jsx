@@ -11,9 +11,9 @@ import {
 } from 'lucide-react'
 import FileUploader from '../components/ui/FileUploader'
 import Button from '../components/ui/Button'
-import AdPlaceholder from '../components/layout/AdPlaceholder'
 import SEO from '../components/layout/SEO'
-import FaqSection from '../components/ui/FaqSection'
+import ToolEditorialContent from '../components/layout/ToolEditorialContent'
+import { getToolGuide, buildToolSchemas } from '../data/toolGuides'
 import { mergePdfs, downloadBytes } from '../utils/pdfMerger'
 import { formatBytes } from '../utils/imageCompressor'
 import { downloadBlob } from '../utils/downloadHelper'
@@ -145,25 +145,17 @@ export default function MergePdf() {
     }
   }
 
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebApplication',
-    name: 'Merge PDF Online Free',
-    url: 'https://omnitasker.co.in/merge-pdf',
-    description: 'Merge multiple PDF files into one online for free. Reorder pages and combine instantly with zero upload.',
-    applicationCategory: 'UtilityApplication',
-    operatingSystem: 'Any',
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
-  }
+  const guide = getToolGuide('merge-pdf')
+  const toolSchemas = buildToolSchemas(guide, 'PDF & Document Tools')
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-in">
       <SEO
-        title="Merge PDF Online Free – Combine Multiple PDF Files into One (No Upload)"
-        description="Merge multiple PDF files into one document online for free. Drag and drop, reorder pages with arrows, and download a combined PDF instantly. 100% client-side — your files never leave your browser."
-        keywords="merge pdf online free, combine pdf files, join pdf pages, merge multiple pdfs, pdf merger free, combine pdf documents without upload, omnitasker merge pdf"
+        title={guide.title}
+        description={guide.description}
+        keywords={guide.keywords}
         canonicalPath="/merge-pdf"
-        schema={schema}
+        schema={toolSchemas}
       />
 
       {/* Header */}
@@ -260,7 +252,6 @@ export default function MergePdf() {
                 <span>Download Again</span>
               </Button>
             </div>
-            <AdPlaceholder slot="downloadZone" />
           </div>
         )}
 
@@ -302,15 +293,7 @@ export default function MergePdf() {
         </div>
       </div>
 
-      {/* 3-Question SEO FAQ Accordion */}
-      <FaqSection
-        items={MERGE_PDF_FAQS}
-        title="PDF Merging FAQs"
-        className="mt-12"
-      />
-
-      {/* AdSense Placement at Bottom */}
-      <AdPlaceholder slot="leaderboard" className="mt-10" />
+      <ToolEditorialContent guide={guide} />
     </div>
   )
 }

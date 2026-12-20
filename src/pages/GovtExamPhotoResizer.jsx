@@ -14,9 +14,9 @@ import {
 } from 'lucide-react'
 import FileUploader from '../components/ui/FileUploader'
 import Button from '../components/ui/Button'
-import AdPlaceholder from '../components/layout/AdPlaceholder'
 import SEO from '../components/layout/SEO'
-import FaqSection from '../components/ui/FaqSection'
+import ToolEditorialContent from '../components/layout/ToolEditorialContent'
+import { getToolGuide, buildToolSchemas } from '../data/toolGuides'
 import { GOVT_EXAM_PRESETS, EXAM_CATEGORIES } from '../utils/govtExamPresets'
 import { compressCanvasToTargetKB, formatBytes } from '../utils/imageCompressor'
 import { downloadBlob } from '../utils/downloadHelper'
@@ -174,25 +174,17 @@ export default function GovtExamPhotoResizer() {
     ? GOVT_EXAM_PRESETS
     : GOVT_EXAM_PRESETS.filter((p) => p.category === selectedCategory)
 
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebApplication',
-    name: 'Govt Exam Photo & Signature Resizer',
-    url: 'https://omnitasker.co.in/govt-exam-photo-resizer',
-    description: 'Resize photo and signature for UPSC, SSC, GATE, IBPS, NEET and state exams. 100% portal compliance with auto KB limits.',
-    applicationCategory: 'UtilityApplication',
-    operatingSystem: 'Any',
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
-  }
+  const guide = getToolGuide('govt-exam-photo-resizer')
+  const toolSchemas = buildToolSchemas(guide, 'Govt Exams & Image Tools')
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-in">
       <SEO
-        title="Govt Exam Photo & Signature Resizer – UPSC, SSC, GATE, IBPS, NEET (Free)"
-        description="Resize photo and signature for UPSC, SSC CGL, SSC CHSL, GATE, Bank IBPS PO, NEET, and Indian govt exams in 1 click. Auto-enforces official pixel dimensions and 10KB–50KB file size limits. Free, no upload."
-        keywords="govt exam photo resizer, upsc photo resizer, ssc signature resizer 10 to 20 kb, gate photo 480x640 pixels, ibps signature resizer, neet photo resizer, government exam photo size online, ssc photo resizer online"
+        title={guide.title}
+        description={guide.description}
+        keywords={guide.keywords}
         canonicalPath="/govt-exam-photo-resizer"
-        schema={schema}
+        schema={toolSchemas}
       />
 
       {/* Header */}
@@ -216,8 +208,6 @@ export default function GovtExamPhotoResizer() {
           </div>
         </div>
       </div>
-
-      <AdPlaceholder slot="leaderboard" className="mb-6" />
 
       {/* Off-screen Canvas */}
       <canvas ref={canvasRef} className="hidden" />
@@ -261,11 +251,10 @@ export default function GovtExamPhotoResizer() {
                   key={cat.id}
                   type="button"
                   onClick={() => setSelectedCategory(cat.id)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-                    selectedCategory === cat.id
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${selectedCategory === cat.id
                       ? 'bg-brand-500 text-white shadow-sm'
                       : 'bg-white/5 text-slate-400 hover:text-white'
-                  }`}
+                    }`}
                 >
                   {cat.label}
                 </button>
@@ -282,11 +271,10 @@ export default function GovtExamPhotoResizer() {
                     setSelectedPreset(preset)
                     if (original) processGovtExamImage(preset)
                   }}
-                  className={`p-3 rounded-xl border text-left transition-all ${
-                    selectedPreset.id === preset.id
+                  className={`p-3 rounded-xl border text-left transition-all ${selectedPreset.id === preset.id
                       ? 'bg-emerald-500/15 border-emerald-500/60 shadow-sm'
                       : 'bg-white/4 border-white/8 hover:bg-white/8'
-                  }`}
+                    }`}
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-xs text-slate-100">{preset.name}</span>
@@ -376,11 +364,10 @@ export default function GovtExamPhotoResizer() {
                 </span>
                 {result && (
                   <span
-                    className={`badge text-xs font-semibold ${
-                      result.compliant
+                    className={`badge text-xs font-semibold ${result.compliant
                         ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
                         : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
-                    }`}
+                      }`}
                   >
                     {result.compliant ? '✓ 100% Portal Compliant' : 'Adjusted'}
                   </span>
@@ -403,7 +390,7 @@ export default function GovtExamPhotoResizer() {
                   <div className="w-full p-4 rounded-2xl bg-black/40 border border-white/15 flex items-center justify-center min-h-[240px]">
                     <img
                       src={result.objectUrl}
-                      alt="Resized Exam Photo"
+                      alt="Resized exam photo or signature preview"
                       className="max-h-[220px] max-w-full rounded shadow-xl object-contain border border-white/10 bg-white"
                     />
                   </div>
@@ -447,8 +434,6 @@ export default function GovtExamPhotoResizer() {
             {/* Separated Safe Download Zone Banner */}
             {result && (
               <div className="pt-4 border-t border-white/10 space-y-4">
-                <AdPlaceholder slot="downloadZone" />
-
                 <Button
                   id="download-govt-exam-btn"
                   variant="accent"
@@ -464,36 +449,7 @@ export default function GovtExamPhotoResizer() {
         </div>
       </div>
 
-      {/* SEO Instructional Content */}
-      <section className="mt-16 glass-card p-8 border border-white/10 space-y-6 text-slate-300 text-xs sm:text-sm leading-relaxed">
-        <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-100">
-          How to Resize Photos and Signatures for Indian Government Exam Application Portals
-        </h2>
-        <p>
-          Every year, hundreds of thousands of applicants face application rejection due to incorrect photograph dimensions, blurriness, or exceeding the rigid kilobyte limits mandated by Indian examination authorities including the Union Public Service Commission (UPSC), Staff Selection Commission (SSC), Indian Institute of Technology (GATE), and Institute of Banking Personnel Selection (IBPS).
-        </p>
-        <p>
-          OmniTasker eliminates guesswork by embedding official 2025/2026 notification parameters into automated browser scripts. Whether you need an SSC signature strictly between 10 KB and 20 KB (140×60 px), a GATE photo of 480×640 px (20–200 KB), or a UPSC portrait featuring the applicant’s name and Date of Photograph (DoP) at the bottom, our engine computes binary-search quantization to achieve 100% portal acceptance.
-        </p>
-
-        <h3 className="font-display text-lg font-bold text-slate-100 pt-2">
-          3-Step Verification Guide for Flawless Uploads
-        </h3>
-        <ol className="list-decimal pl-5 space-y-2">
-          <li><strong>Select Examination Preset:</strong> Choose your target examination category (Civil Services, Staff Selection, Banking, or Engineering) to lock in official aspect ratios.</li>
-          <li><strong>Optional Name &amp; Date Stamping:</strong> If appearing for UPSC Civil Services or CDS/NDA, check the &quot;Stamp Candidate Name &amp; Date&quot; option and input your official name as shown on your 10th-grade matriculation certificate.</li>
-          <li><strong>Instant Download:</strong> Click &quot;Download Compliant File&quot; to save your processed JPEG directly to your device with verified byte parameters.</li>
-        </ol>
-      </section>
-
-      {/* Structured FAQ Section with Schema.org Microdata */}
-      <FaqSection
-        items={EXAM_FAQS}
-        title="Govt Exam Photo & Signature Resizer FAQs"
-        className="mt-12"
-      />
-
-      <AdPlaceholder slot="leaderboard" className="mt-12" />
+      <ToolEditorialContent guide={guide} />
     </div>
   )
 }

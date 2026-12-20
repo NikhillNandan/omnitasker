@@ -21,9 +21,14 @@ const MergePdf = lazy(() => import('./pages/MergePdf'))
 const QrGenerator = lazy(() => import('./pages/QrGenerator'))
 const JsonFormatter = lazy(() => import('./pages/JsonFormatter'))
 
+// Blog / Guides
+const BlogIndex = lazy(() => import('./pages/BlogIndex'))
+const BlogArticle = lazy(() => import('./pages/BlogArticle'))
+
 // Legal & Trust Pages
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'))
 const TermsOfService = lazy(() => import('./pages/TermsOfService'))
+const Disclaimer = lazy(() => import('./pages/Disclaimer'))
 const About = lazy(() => import('./pages/About'))
 const Contact = lazy(() => import('./pages/Contact'))
 
@@ -31,7 +36,7 @@ function PageFallback() {
   return (
     <div className="min-h-[60vh] flex flex-col items-center justify-center gap-3 animate-fade-in">
       <div className="w-10 h-10 rounded-full border-2 border-brand-500 border-t-transparent animate-spin" />
-      <span className="text-xs text-slate-400 font-medium">Loading tool…</span>
+      <span className="text-xs text-slate-400 font-medium">Loading page…</span>
     </div>
   )
 }
@@ -77,9 +82,14 @@ export default function App() {
             <Route path="/json-formatter" element={<JsonFormatter />} />
             <Route path="/json" element={<Navigate to="/json-formatter" replace />} />
 
+            {/* --- Blog & Practical Guides --- */}
+            <Route path="/blog" element={<BlogIndex />} />
+            <Route path="/blog/:slug" element={<BlogArticle />} />
+
             {/* --- Legal & Trust Pages --- */}
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/terms-of-service" element={<TermsOfService />} />
+            <Route path="/disclaimer" element={<Disclaimer />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
 

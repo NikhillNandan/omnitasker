@@ -20,8 +20,9 @@ import {
   Award,
 } from 'lucide-react'
 import SEO from '../components/layout/SEO'
-import AdPlaceholder from '../components/layout/AdPlaceholder'
+import AdSlot from '../components/layout/AdSlot'
 import FaqSection from '../components/ui/FaqSection'
+import { ALL_ARTICLES } from '../data/blog'
 
 const ALL_TOOLS = [
   // --- Image & Govt Tools ---
@@ -394,9 +395,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Top Ad — Below Hero, Above Tool Grid */}
-      <div className="max-w-[728px] mx-auto px-4 sm:px-6 mb-10">
-        <AdPlaceholder slot="leaderboard" />
+      {/* Top Ad — strictly hidden while ADS_ENABLED=false */}
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 mb-4">
+        <AdSlot slot="leaderboard" />
       </div>
 
       {/* Category Grids Section */}
@@ -478,9 +479,9 @@ export default function Home() {
         )}
       </section>
 
-      {/* Mid-Page Ad — Between Tool Grid and "Why Choose" Section */}
-      <div className="max-w-[728px] mx-auto px-4 sm:px-6 mb-12">
-        <AdPlaceholder slot="leaderboard" />
+      {/* Mid-Page Ad — strictly hidden while ADS_ENABLED=false */}
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 mb-4">
+        <AdSlot slot="inContent" />
       </div>
 
       {/* Why Choose Us Section */}
@@ -539,17 +540,62 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Featured Practical Guides Section */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 pb-3 border-b border-white/10">
+          <div>
+            <span className="text-xs font-bold text-emerald-400 uppercase tracking-widest">
+              Learn &amp; Prepare
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-100 mt-1">
+              Latest Practical Guides
+            </h2>
+            <p className="text-slate-400 text-xs sm:text-sm mt-1">
+              20 original walkthroughs for Indian exam uploads, PDFs, UPI QR codes, and privacy.
+            </p>
+          </div>
+          <Link
+            to="/blog"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-300 hover:text-brand-200 transition-colors shrink-0"
+          >
+            <span>View all 20 guides</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {ALL_ARTICLES.slice(0, 6).map((article) => (
+            <Link
+              key={article.slug}
+              to={`/blog/${article.slug}`}
+              className="glass-card p-5 border border-white/10 hover:border-emerald-500/40 transition-all group flex flex-col justify-between gap-3"
+            >
+              <div className="space-y-2">
+                <span className="inline-block text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">
+                  {article.category}
+                </span>
+                <h3 className="font-display font-bold text-base text-slate-100 group-hover:text-emerald-300 transition-colors leading-snug">
+                  {article.title}
+                </h3>
+                <p className="text-xs text-slate-400 leading-relaxed line-clamp-2">
+                  {article.excerpt}
+                </p>
+              </div>
+              <span className="text-xs font-semibold text-slate-300 group-hover:text-emerald-300 inline-flex items-center gap-1">
+                <span>Read guide</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       {/* SEO Long-Tail FAQ Section */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
         <FaqSection
           items={HOMEPAGE_FAQS}
           title="Frequently Asked Questions About OmniTasker"
         />
-      </div>
-
-      {/* Bottom Ad — After FAQ, Above Footer */}
-      <div className="max-w-[728px] mx-auto px-4 sm:px-6 mb-16">
-        <AdPlaceholder slot="leaderboard" />
       </div>
     </div>
   )

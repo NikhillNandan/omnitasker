@@ -10,9 +10,9 @@ import {
   Sparkles,
 } from 'lucide-react'
 import Button from '../components/ui/Button'
-import AdPlaceholder from '../components/layout/AdPlaceholder'
 import SEO from '../components/layout/SEO'
-import FaqSection from '../components/ui/FaqSection'
+import ToolEditorialContent from '../components/layout/ToolEditorialContent'
+import { getToolGuide, buildToolSchemas } from '../data/toolGuides'
 import { downloadBlob } from '../utils/downloadHelper'
 
 const QR_FAQS = [
@@ -165,25 +165,17 @@ export default function QrGenerator() {
     }
   }
 
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebApplication',
-    name: 'Custom QR Code Generator',
-    url: 'https://omnitasker.co.in/qr-generator',
-    description: 'Generate custom colored QR codes online for free. Download high-res PNG or vector SVG.',
-    applicationCategory: 'UtilityApplication',
-    operatingSystem: 'Any',
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
-  }
+  const guide = getToolGuide('qr-generator')
+  const toolSchemas = buildToolSchemas(guide, 'Developer Tools')
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-in">
       <SEO
-        title="QR Code Generator Free Online – Custom Color QR Codes (PNG & SVG Download)"
-        description="Generate custom QR codes online for free. Create colored QR codes for website URLs, UPI payments, WiFi passwords, and more. Download as high-resolution PNG or vector SVG. No signup required."
-        keywords="qr code generator free, custom qr code maker, colored qr code online, qr code for upi payment, wifi qr code generator, svg qr code download, omnitasker qr code"
+        title={guide.title}
+        description={guide.description}
+        keywords={guide.keywords}
         canonicalPath="/qr-generator"
-        schema={schema}
+        schema={toolSchemas}
       />
 
       {/* Header */}
@@ -357,7 +349,6 @@ export default function QrGenerator() {
 
             {/* Download and Copy Actions */}
             <div className="w-full space-y-2.5 pt-4">
-              <AdPlaceholder slot="downloadZone" />
 
               <div className="grid grid-cols-2 gap-2">
                 <Button
@@ -397,15 +388,7 @@ export default function QrGenerator() {
         </div>
       </div>
 
-      {/* 3-Question SEO FAQ Accordion */}
-      <FaqSection
-        items={QR_FAQS}
-        title="QR Code Generator FAQs"
-        className="mt-12"
-      />
-
-      {/* AdSense Placement at Bottom */}
-      <AdPlaceholder slot="leaderboard" className="mt-10" />
+      <ToolEditorialContent guide={guide} />
     </div>
   )
 }

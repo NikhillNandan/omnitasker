@@ -5,9 +5,9 @@ import { jsPDF } from 'jspdf'
 import 'jspdf-autotable'
 import FileUploader from '../components/ui/FileUploader'
 import Button from '../components/ui/Button'
-import AdPlaceholder from '../components/layout/AdPlaceholder'
 import SEO from '../components/layout/SEO'
-import FaqSection from '../components/ui/FaqSection'
+import ToolEditorialContent from '../components/layout/ToolEditorialContent'
+import { getToolGuide, buildToolSchemas } from '../data/toolGuides'
 import { downloadBlob } from '../utils/downloadHelper'
 
 const FAQS = [
@@ -159,25 +159,17 @@ export default function ExcelToPdf() {
     setSuccess(false)
   }
 
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebApplication',
-    name: 'Excel to PDF Converter',
-    url: 'https://omnitasker.co.in/excel-to-pdf',
-    description: 'Free online Excel to PDF converter. Convert .xlsx, .xls, and .csv files to PDF instantly in your browser with no uploads.',
-    applicationCategory: 'UtilityApplication',
-    operatingSystem: 'Any',
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
-  }
+  const guide = getToolGuide('excel-to-pdf')
+  const toolSchemas = buildToolSchemas(guide, 'PDF & Document Tools')
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-in">
       <SEO
-        title="Excel to PDF Converter Online Free – Convert XLSX, XLS, CSV to PDF"
-        description="Convert Excel spreadsheets (.xlsx, .xls) and CSV files to PDF online for free. All sheets are converted with clean table formatting. 100% client-side — your files never leave your browser."
-        keywords="excel to pdf converter, xlsx to pdf, xls to pdf online free, csv to pdf converter, convert excel to pdf without uploading, spreadsheet to pdf, omnitasker excel to pdf"
+        title={guide.title}
+        description={guide.description}
+        keywords={guide.keywords}
         canonicalPath="/excel-to-pdf"
-        schema={schema}
+        schema={toolSchemas}
       />
 
       {/* Header */}
@@ -199,8 +191,6 @@ export default function ExcelToPdf() {
           </div>
         </div>
       </div>
-
-      <AdPlaceholder slot="leaderboard" className="mb-6" />
 
       <div className="grid lg:grid-cols-12 gap-8">
         {/* Upload Column */}
@@ -335,39 +325,10 @@ export default function ExcelToPdf() {
             )}
           </div>
 
-          <AdPlaceholder slot="downloadZone" />
         </div>
       </div>
 
-      {/* How it works */}
-      <div className="mt-12 glass-card p-6 border border-white/10">
-        <h2 className="font-display text-lg font-bold text-slate-100 mb-4">How to Convert Excel to PDF</h2>
-        <div className="grid sm:grid-cols-3 gap-4">
-          {[
-            { step: '1', title: 'Upload Excel File', desc: 'Drag & drop or click to upload your .xlsx, .xls, or .csv file. It loads instantly in your browser.' },
-            { step: '2', title: 'Preview Your Data', desc: 'All sheets are shown in a clean table preview so you can verify the data before converting.' },
-            { step: '3', title: 'Download PDF', desc: 'Click "Convert & Download PDF" to get a clean, properly formatted PDF saved directly to your device.' },
-          ].map((s) => (
-            <div key={s.step} className="flex gap-3">
-              <div className="w-8 h-8 rounded-full bg-brand-500/20 border border-brand-500/30 flex items-center justify-center text-brand-400 font-bold text-sm shrink-0">
-                {s.step}
-              </div>
-              <div>
-                <h3 className="text-sm font-semibold text-slate-200">{s.title}</h3>
-                <p className="text-xs text-slate-400 mt-1 leading-relaxed">{s.desc}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <AdPlaceholder slot="leaderboard" className="mt-10" />
-
-      <div className="mt-8">
-        <FaqSection items={FAQS} title="Excel to PDF Converter – FAQs" />
-      </div>
-
-      <AdPlaceholder slot="leaderboard" className="mt-10" />
+      <ToolEditorialContent guide={guide} />
     </div>
   )
 }

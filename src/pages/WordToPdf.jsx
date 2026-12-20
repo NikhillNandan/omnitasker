@@ -10,9 +10,9 @@ import {
 } from 'lucide-react'
 import FileUploader from '../components/ui/FileUploader'
 import Button from '../components/ui/Button'
-import AdPlaceholder from '../components/layout/AdPlaceholder'
 import SEO from '../components/layout/SEO'
-import FaqSection from '../components/ui/FaqSection'
+import ToolEditorialContent from '../components/layout/ToolEditorialContent'
+import { getToolGuide, buildToolSchemas } from '../data/toolGuides'
 import { extractTextFromDocx } from '../utils/docxReader'
 import { createPdfFromText } from '../utils/pdfHelpers'
 import { downloadBlob } from '../utils/downloadHelper'
@@ -80,25 +80,17 @@ export default function WordToPdf() {
     }
   }
 
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebApplication',
-    name: 'Word to PDF Converter',
-    url: 'https://omnitasker.co.in/word-to-pdf',
-    description: 'Convert Word (.docx) files to PDF online free. 100% private in-browser conversion with instant download.',
-    applicationCategory: 'UtilityApplication',
-    operatingSystem: 'Any',
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
-  }
+  const guide = getToolGuide('word-to-pdf')
+  const toolSchemas = buildToolSchemas(guide, 'PDF & Document Tools')
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-in">
       <SEO
-        title="Word to PDF Converter Free Online – Convert DOCX to PDF (No Upload, Instant)"
-        description="Convert Word (.docx) files to PDF online free. Get a clean, print-ready A4 PDF from your Word document in seconds. No file upload, no registration, 100% private client-side processing."
-        keywords="word to pdf converter, docx to pdf online free, convert word to pdf, word document to pdf, omnitasker word to pdf, docx to pdf without upload"
+        title={guide.title}
+        description={guide.description}
+        keywords={guide.keywords}
         canonicalPath="/word-to-pdf"
-        schema={schema}
+        schema={toolSchemas}
       />
 
       {/* Header */}
@@ -122,8 +114,6 @@ export default function WordToPdf() {
           </div>
         </div>
       </div>
-
-      <AdPlaceholder slot="leaderboard" className="mb-6" />
 
       <div className="grid lg:grid-cols-12 gap-8">
         {/* Upload Column */}
@@ -222,8 +212,6 @@ export default function WordToPdf() {
             {/* Separated Safe Download Zone Banner */}
             {pdfBlob && (
               <div className="pt-4 border-t border-white/10 space-y-4">
-                <AdPlaceholder slot="downloadZone" />
-
                 <Button
                   id="download-word-pdf-btn"
                   variant="accent"
@@ -241,27 +229,7 @@ export default function WordToPdf() {
         </div>
       </div>
 
-      {/* SEO Instructional Content */}
-      <section className="mt-16 glass-card p-8 border border-white/10 space-y-4 text-slate-300 text-xs sm:text-sm leading-relaxed">
-        <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-100">
-          How to Convert Word to PDF Online for Free
-        </h2>
-        <p>
-          Sharing documents in Microsoft Word (.docx) format often results in altered formatting, missing fonts, or unintended modifications when opened across different devices. Converting your files to the universal Portable Document Format (PDF) locks in visual layout across Windows, macOS, Android, and iOS.
-        </p>
-        <p>
-          OmniTasker executes the conversion directly on your client machine, ensuring complete privacy for business contracts, resumes, academic essays, and invoices without software licenses or data logging.
-        </p>
-      </section>
-
-      {/* FAQ Accordion */}
-      <FaqSection
-        items={WORD_TO_PDF_FAQS}
-        title="Word to PDF Conversion FAQs"
-        className="mt-12"
-      />
-
-      <AdPlaceholder slot="leaderboard" className="mt-12" />
+      <ToolEditorialContent guide={guide} />
     </div>
   )
 }

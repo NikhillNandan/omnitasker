@@ -10,9 +10,9 @@ import {
 } from 'lucide-react'
 import FileUploader from '../components/ui/FileUploader'
 import Button from '../components/ui/Button'
-import AdPlaceholder from '../components/layout/AdPlaceholder'
 import SEO from '../components/layout/SEO'
-import FaqSection from '../components/ui/FaqSection'
+import ToolEditorialContent from '../components/layout/ToolEditorialContent'
+import { getToolGuide, buildToolSchemas } from '../data/toolGuides'
 import { compressPdfDocument } from '../utils/pdfHelpers'
 import { downloadBlob } from '../utils/downloadHelper'
 import { formatBytes } from '../utils/imageCompressor'
@@ -82,25 +82,17 @@ export default function PdfCompressor() {
     downloadBlob(result.blob, safeName)
   }
 
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebApplication',
-    name: 'PDF Compressor Online Free',
-    url: 'https://omnitasker.co.in/pdf-compressor',
-    description: 'Compress PDF files online for free. Reduce file size without losing text quality.',
-    applicationCategory: 'UtilityApplication',
-    operatingSystem: 'Any',
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
-  }
+  const guide = getToolGuide('pdf-compressor')
+  const toolSchemas = buildToolSchemas(guide, 'PDF & Document Tools')
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-in">
       <SEO
-        title="PDF Compressor Online Free – Reduce PDF File Size Without Losing Quality"
-        description="Compress PDF files online for free. Reduce PDF size for email, WhatsApp, and government portal uploads. Shrinks PDF from MB to KB without degrading text quality. Client-side — no file upload."
-        keywords="pdf compressor online free, reduce pdf file size, compress pdf to 1mb, compress pdf without losing quality, shrink pdf for email, compress pdf for whatsapp, omnitasker pdf compressor"
+        title={guide.title}
+        description={guide.description}
+        keywords={guide.keywords}
         canonicalPath="/pdf-compressor"
-        schema={schema}
+        schema={toolSchemas}
       />
 
       {/* Header */}
@@ -124,8 +116,6 @@ export default function PdfCompressor() {
           </div>
         </div>
       </div>
-
-      <AdPlaceholder slot="leaderboard" className="mb-6" />
 
       <div className="grid lg:grid-cols-12 gap-8">
         {/* Controls Column */}
@@ -271,8 +261,6 @@ export default function PdfCompressor() {
             {/* Separated Safe Download Zone Banner */}
             {result && (
               <div className="pt-4 border-t border-white/10 space-y-4">
-                <AdPlaceholder slot="downloadZone" />
-
                 <Button
                   id="download-compressed-pdf-btn"
                   variant="accent"
@@ -288,27 +276,7 @@ export default function PdfCompressor() {
         </div>
       </div>
 
-      {/* SEO Content */}
-      <section className="mt-16 glass-card p-8 border border-white/10 space-y-4 text-slate-300 text-xs sm:text-sm leading-relaxed">
-        <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-100">
-          How to Compress PDF Files Online Without Losing Quality
-        </h2>
-        <p>
-          Email servers (such as Gmail, Outlook, and corporate exchange networks) frequently reject email attachments larger than 20MB–25MB, while government job portals and university admission sites often cap PDF uploads strictly at 200KB to 2MB.
-        </p>
-        <p>
-          OmniTasker PDF Compressor reorganizes the internal object table of your PDF, strips out duplicate font descriptors and obsolete revision histories, and recompresses structural streams using WebAssembly right inside your browser.
-        </p>
-      </section>
-
-      {/* FAQ Accordion */}
-      <FaqSection
-        items={COMPRESS_PDF_FAQS}
-        title="PDF Compression FAQs"
-        className="mt-12"
-      />
-
-      <AdPlaceholder slot="leaderboard" className="mt-12" />
+      <ToolEditorialContent guide={guide} />
     </div>
   )
 }

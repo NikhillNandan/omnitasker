@@ -12,9 +12,9 @@ import {
 } from 'lucide-react'
 import FileUploader from '../components/ui/FileUploader'
 import Button from '../components/ui/Button'
-import AdPlaceholder from '../components/layout/AdPlaceholder'
 import SEO from '../components/layout/SEO'
-import FaqSection from '../components/ui/FaqSection'
+import ToolEditorialContent from '../components/layout/ToolEditorialContent'
+import { getToolGuide, buildToolSchemas } from '../data/toolGuides'
 import {
   detectBackgroundColor,
   removeBackground,
@@ -160,25 +160,17 @@ export default function BackgroundRemover() {
     downloadBlob(resultBlob, safeName)
   }
 
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebApplication',
-    name: 'Background Remover Online Free',
-    url: 'https://omnitasker.co.in/background-remover',
-    description: 'Remove background from images online free. Create transparent PNG cutouts instantly in your browser.',
-    applicationCategory: 'UtilityApplication',
-    operatingSystem: 'Any',
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
-  }
+  const guide = getToolGuide('background-remover')
+  const toolSchemas = buildToolSchemas(guide, 'Image Tools')
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-in">
       <SEO
-        title="Background Remover Online Free – Remove Image Background Instantly (Transparent PNG)"
-        description="Remove image background online for free. Get transparent PNG cutouts for logos, products, and passport photos. Replace background with white, transparent, or custom color. 100% in-browser, no upload."
-        keywords="background remover online free, remove image background, transparent background png, erase background from photo, passport photo white background, remove bg free alternative, omnitasker background remover"
+        title={guide.title}
+        description={guide.description}
+        keywords={guide.keywords}
         canonicalPath="/background-remover"
-        schema={schema}
+        schema={toolSchemas}
       />
 
       {/* Header */}
@@ -202,8 +194,6 @@ export default function BackgroundRemover() {
           </div>
         </div>
       </div>
-
-      <AdPlaceholder slot="leaderboard" className="mb-6" />
 
       {/* Hidden processing canvas */}
       <canvas ref={originalCanvasRef} className="hidden" />
@@ -407,8 +397,6 @@ export default function BackgroundRemover() {
             {/* Separated Safe Download Zone Banner */}
             {resultBlob && (
               <div className="pt-4 border-t border-white/10 space-y-4">
-                <AdPlaceholder slot="downloadZone" />
-
                 <Button
                   id="download-nobg-btn"
                   variant="accent"
@@ -426,27 +414,7 @@ export default function BackgroundRemover() {
         </div>
       </div>
 
-      {/* Instructional Content */}
-      <section className="mt-16 glass-card p-8 border border-white/10 space-y-4 text-slate-300 text-xs sm:text-sm leading-relaxed">
-        <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-100">
-          How to Remove Image Backgrounds Online for Free (100% In-Browser)
-        </h2>
-        <p>
-          Whether creating clean eCommerce product photos, preparing transparent company logos for pitch decks, or generating candidate portraits with crisp white backgrounds, traditional background removal services require expensive subscriptions or upload your private photos to remote servers.
-        </p>
-        <p>
-          OmniTasker’s client-side background removal engine works completely inside your modern web browser using HTML5 Canvas pixel arrays. It samples ambient background color vectors, calculates color Euclidean distances, and feathers object outlines for clean, professional results.
-        </p>
-      </section>
-
-      {/* FAQ Accordion */}
-      <FaqSection
-        items={BG_FAQS}
-        title="Background Remover FAQs"
-        className="mt-12"
-      />
-
-      <AdPlaceholder slot="leaderboard" className="mt-12" />
+      <ToolEditorialContent guide={guide} />
     </div>
   )
 }

@@ -8,294 +8,247 @@ import {
   Menu,
   X,
   Sparkles,
-  Home,
-  CheckCircle2,
+  Wrench,
+  BookOpen,
 } from 'lucide-react'
 
-const CATEGORIES = [
+const TOOL_GROUPS = [
   {
     name: 'Govt Exams & Image',
     icon: Image,
     items: [
-      {
-        name: 'Govt Exam Photo & Sign Resizer',
-        desc: 'UPSC, SSC CGL, GATE, Bank 1-click auto-ready',
-        path: '/govt-exam-photo-resizer',
-        badge: 'Official Specs',
-      },
-      {
-        name: 'Custom Image Resizer & Crop',
-        desc: 'Custom dimensions, aspect ratio lock & formats',
-        path: '/image-resizer',
-        badge: 'Precision',
-      },
-      {
-        name: 'Background Remover',
-        desc: '1-Click transparent PNG & passport white bg',
-        path: '/background-remover',
-        badge: 'AI Cutout',
-      },
-      {
-        name: 'Image Compressor & KB Reducer',
-        desc: 'Compress to under 20KB, 50KB, 100KB, 200KB',
-        path: '/compress-image',
-        badge: 'Popular',
-      },
+      { name: 'Govt Exam Photo & Sign Resizer', desc: 'UPSC, SSC, GATE, IBPS & NEET presets', path: '/govt-exam-photo-resizer' },
+      { name: 'Custom Image Resizer', desc: 'Exact pixels, cm, mm, inches & formats', path: '/image-resizer' },
+      { name: 'Background Remover', desc: 'Transparent PNG & white passport bg', path: '/background-remover' },
+      { name: 'Image Compressor (KB)', desc: 'Reduce under 20KB, 50KB, 100KB', path: '/compress-image' },
     ],
   },
   {
     name: 'PDF & Documents',
     icon: FileText,
     items: [
-      {
-        name: 'PDF to Word Converter',
-        desc: 'Extract text from PDF into editable .docx',
-        path: '/pdf-to-word',
-        badge: 'Editable',
-      },
-      {
-        name: 'Word to PDF Converter',
-        desc: 'Transform DOCX into clean A4 PDF',
-        path: '/word-to-pdf',
-        badge: 'Clean PDF',
-      },
-      {
-        name: 'Excel to PDF Converter',
-        desc: 'Convert .xlsx / .xls / .csv to PDF tables',
-        path: '/excel-to-pdf',
-        badge: 'New ✨',
-      },
-      {
-        name: 'PDF Maker (Images to PDF)',
-        desc: 'Combine photos & scans into paginated PDF',
-        path: '/pdf-maker',
-        badge: 'Multi-Page',
-      },
-      {
-        name: 'PDF Compressor',
-        desc: 'Shrink PDF file size without losing quality',
-        path: '/pdf-compressor',
-        badge: 'Shrink KB',
-      },
-      {
-        name: 'Merge PDF Documents',
-        desc: 'Combine & reorder multiple PDFs client-side',
-        path: '/merge-pdf',
-        badge: '100% Private',
-      },
+      { name: 'PDF to Word (.docx)', desc: 'Extract editable Word text locally', path: '/pdf-to-word' },
+      { name: 'Word to PDF', desc: 'Clean print-ready A4 PDF export', path: '/word-to-pdf' },
+      { name: 'Excel / CSV to PDF', desc: 'Multi-sheet table PDF reports', path: '/excel-to-pdf' },
+      { name: 'Images to PDF Maker', desc: 'Combine photos into an A4 PDF', path: '/pdf-maker' },
+      { name: 'PDF Compressor', desc: 'Shrink PDFs for email & portals', path: '/pdf-compressor' },
+      { name: 'Merge PDF Files', desc: 'Reorder & join PDFs without quality loss', path: '/merge-pdf' },
     ],
   },
   {
-    name: 'Dev Tools',
+    name: 'Utility & Dev Tools',
     icon: Code2,
     items: [
-      {
-        name: 'Custom QR Code Generator',
-        desc: 'Generate colored vector SVG & high-res PNG QRs',
-        path: '/qr-generator',
-        badge: 'Vector SVG',
-      },
-      {
-        name: 'JSON Formatter & Validator',
-        desc: 'Beautify, minify, sort keys & validate JSON AST',
-        path: '/json-formatter',
-        badge: 'Validator',
-      },
+      { name: 'QR Code Generator', desc: 'Permanent URL, UPI & WiFi (PNG/SVG)', path: '/qr-generator' },
+      { name: 'JSON Formatter & Validator', desc: 'Beautify, minify, sort keys & validate', path: '/json-formatter' },
     ],
   },
 ]
 
+const ALL_TOOL_PATHS = TOOL_GROUPS.flatMap((g) => g.items.map((i) => i.path))
+
 export default function Navbar() {
-  const [activeDropdown, setActiveDropdown] = useState(null)
+  const [toolsOpen, setToolsOpen] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const navRef = useRef(null)
   const timeoutRef = useRef(null)
   const location = useLocation()
 
+  const isToolActive = ALL_TOOL_PATHS.includes(location.pathname)
+  const isBlogActive = location.pathname.startsWith('/blog')
+
   useEffect(() => {
-    setActiveDropdown(null)
+    setToolsOpen(false)
     setMobileMenuOpen(false)
   }, [location.pathname])
 
   useEffect(() => {
     const handleOutsideClick = (e) => {
       if (navRef.current && !navRef.current.contains(e.target)) {
-        setActiveDropdown(null)
+        setToolsOpen(false)
+      }
+    }
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setToolsOpen(false)
+        setMobileMenuOpen(false)
       }
     }
     document.addEventListener('mousedown', handleOutsideClick)
+    document.addEventListener('keydown', handleKeyDown)
     return () => {
       document.removeEventListener('mousedown', handleOutsideClick)
+      document.removeEventListener('keydown', handleKeyDown)
       if (timeoutRef.current) clearTimeout(timeoutRef.current)
     }
   }, [])
 
-  const handleMouseEnter = (catName) => {
+  const openDropdown = () => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current)
-    setActiveDropdown(catName)
+    setToolsOpen(true)
   }
 
-  const handleMouseLeave = () => {
-    timeoutRef.current = setTimeout(() => {
-      setActiveDropdown(null)
-    }, 150)
+  const closeDropdownDelayed = () => {
+    timeoutRef.current = setTimeout(() => setToolsOpen(false), 160)
   }
 
   return (
     <header
       ref={navRef}
-      className="sticky top-0 z-50 backdrop-blur-xl bg-slate-950/95 border-b border-white/10 transition-colors"
+      className="sticky top-0 z-50 backdrop-blur-xl bg-slate-950/95 border-b border-white/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          {/* Brand Logo + Home Link on Left */}
-          <div className="flex items-center gap-2">
-            <Link
-              to="/"
-              className="flex items-center gap-2.5 group focus:outline-none"
-              title="OmniTasker Home"
+          {/* Brand Logo */}
+          <Link
+            to="/"
+            className="flex items-center gap-2.5 group focus:outline-none"
+            aria-label="OmniTasker Home"
+          >
+            <div
+              className="w-9 h-9 rounded-xl flex items-center justify-center text-white shadow-lg transition-transform group-hover:scale-105"
+              style={{ background: 'linear-gradient(135deg, #6366f1, #10b981)' }}
             >
-              <div
-                className="w-9 h-9 rounded-xl flex items-center justify-center text-white shadow-lg transition-transform group-hover:scale-105"
-                style={{ background: 'linear-gradient(135deg, #6366f1, #10b981)' }}
+              <Sparkles className="w-5 h-5 text-white" />
+            </div>
+            <div className="flex flex-col">
+              <span className="font-display font-extrabold text-xl tracking-tight text-slate-100 group-hover:text-white transition-colors">
+                Omni<span className="gradient-text">Tasker</span>
+              </span>
+              <span className="text-[10px] text-slate-400 -mt-1 hidden sm:block tracking-wide">
+                Free In-Browser Tools &amp; Guides
+              </span>
+            </div>
+          </Link>
+
+          {/* Desktop Navigation */}
+          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-1">
+            <NavLink
+              to="/"
+              end
+              className={({ isActive }) =>
+                `px-3.5 py-2 rounded-xl text-sm font-medium transition-colors ${
+                  isActive ? 'text-white bg-white/10' : 'text-slate-300 hover:text-white hover:bg-white/5'
+                }`
+              }
+            >
+              Home
+            </NavLink>
+
+            {/* Unified Tools Dropdown */}
+            <div
+              className="relative"
+              onMouseEnter={openDropdown}
+              onMouseLeave={closeDropdownDelayed}
+            >
+              <button
+                type="button"
+                aria-expanded={toolsOpen}
+                aria-haspopup="menu"
+                onClick={() => setToolsOpen((v) => !v)}
+                className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
+                  isToolActive || toolsOpen
+                    ? 'text-white bg-white/10'
+                    : 'text-slate-300 hover:text-white hover:bg-white/5'
+                }`}
               >
-                <Sparkles className="w-5 h-5 text-white" />
-              </div>
-              <div className="flex flex-col">
-                <span className="font-display font-extrabold text-xl tracking-tight text-slate-100 group-hover:text-white transition-colors flex items-center gap-1.5">
-                  Omni<span className="gradient-text">Tasker</span>
-                  <span className="text-[10px] font-sans font-semibold tracking-normal px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hidden xs:inline-block">
-                    Free
-                  </span>
-                </span>
-                <span className="text-[10px] text-slate-400 -mt-1 hidden sm:block tracking-wide">
-                  Fast, Secure &amp; 100% In-Browser
-                </span>
-              </div>
-            </Link>
+                <Wrench className="w-3.5 h-3.5 text-brand-400" />
+                <span>Tools</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                    toolsOpen ? 'rotate-180 text-brand-400' : 'text-slate-400'
+                  }`}
+                />
+              </button>
 
-            {/* Direct Home Icon Button */}
-            <Link
-              to="/"
-              className="ml-1 p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition-all flex items-center justify-center"
-              title="Go to Homepage"
-              aria-label="OmniTasker Home"
-            >
-              <Home className="w-4 h-4" />
-            </Link>
-          </div>
-
-          {/* Desktop Nav Categories */}
-          <nav className="hidden lg:flex items-center gap-1">
-            {CATEGORIES.map((cat) => {
-              const Icon = cat.icon
-              const isOpen = activeDropdown === cat.name
-              const isCatActive = cat.items.some(
-                (item) => location.pathname === item.path
-              )
-
-              return (
+              {toolsOpen && (
                 <div
-                  key={cat.name}
-                  className="relative"
-                  onMouseEnter={() => handleMouseEnter(cat.name)}
-                  onMouseLeave={handleMouseLeave}
+                  role="menu"
+                  className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[720px] max-w-[92vw] rounded-2xl bg-slate-900 border border-slate-700/80 shadow-2xl shadow-black/90 p-5 z-50 grid grid-cols-3 gap-5 ring-1 ring-white/10"
                 >
-                  <button
-                    onClick={() => setActiveDropdown(isOpen ? null : cat.name)}
-                    className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
-                      isCatActive
-                        ? 'text-white bg-white/10 shadow-sm border border-white/15'
-                        : 'text-slate-300 hover:text-white hover:bg-white/5 border border-transparent'
-                    }`}
-                  >
-                    <Icon className="w-3.5 h-3.5 text-brand-400" />
-                    <span>{cat.name}</span>
-                    <ChevronDown
-                      className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180 text-brand-400' : 'text-slate-500'
-                      }`}
-                    />
-                  </button>
-
-                  {/* Dropdown Panel */}
-                  {isOpen && (
-                    <div className="absolute top-full left-0 mt-2 w-80 rounded-2xl bg-slate-900 border border-slate-700/80 shadow-2xl shadow-black/95 p-3 z-50 animate-slide-up ring-1 ring-white/10 before:absolute before:-top-2 before:left-0 before:right-0 before:h-2">
-                      <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider px-3 py-1.5 flex items-center justify-between border-b border-white/10 mb-1.5 pb-2">
-                        <span>{cat.name}</span>
-                        <span className="text-[10px] text-emerald-400 font-normal">100% Free</span>
+                  {TOOL_GROUPS.map((group) => {
+                    const GroupIcon = group.icon
+                    return (
+                      <div key={group.name} className="space-y-2.5">
+                        <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-400 border-b border-white/10 pb-2">
+                          <GroupIcon className="w-3.5 h-3.5 text-brand-400" />
+                          <span>{group.name}</span>
+                        </div>
+                        <div className="space-y-1">
+                          {group.items.map((item) => (
+                            <Link
+                              key={item.path}
+                              to={item.path}
+                              role="menuitem"
+                              onClick={() => setToolsOpen(false)}
+                              className={`block p-2 rounded-xl transition-colors ${
+                                location.pathname === item.path
+                                  ? 'bg-brand-500/20 border border-brand-500/40 text-white'
+                                  : 'hover:bg-slate-800 text-slate-200 border border-transparent'
+                              }`}
+                            >
+                              <div className="text-xs font-semibold leading-snug">{item.name}</div>
+                              <div className="text-[11px] text-slate-400 mt-0.5 line-clamp-1">
+                                {item.desc}
+                              </div>
+                            </Link>
+                          ))}
+                        </div>
                       </div>
-                      <div className="space-y-1">
-                        {cat.items.map((item) => (
-                          <Link
-                            key={item.path}
-                            to={item.path}
-                            onClick={() => setActiveDropdown(null)}
-                            className={`flex flex-col p-2.5 rounded-xl transition-all ${
-                              location.pathname === item.path
-                                ? 'bg-brand-500/25 border border-brand-500/40 text-white shadow-sm'
-                                : 'hover:bg-slate-800 text-slate-200 hover:text-white border border-transparent'
-                            }`}
-                          >
-                            <div className="flex items-center justify-between">
-                              <span className="font-semibold text-xs text-slate-100">
-                                {item.name}
-                              </span>
-                              {item.badge && (
-                                <span className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-brand-500/20 text-brand-300 border border-brand-500/30">
-                                  {item.badge}
-                                </span>
-                              )}
-                            </div>
-                            <span className="text-[11px] text-slate-400 mt-0.5 line-clamp-1">
-                              {item.desc}
-                            </span>
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  )}
+                    )
+                  })}
                 </div>
-              )
-            })}
+              )}
+            </div>
 
-            {/* Direct Quick Nav Links */}
-            <Link
-              to="/about"
-              className={`px-3 py-2 rounded-xl text-xs font-semibold transition-all ${
-                location.pathname === '/about'
-                  ? 'text-white bg-white/10'
-                  : 'text-slate-400 hover:text-white hover:bg-white/5'
+            <NavLink
+              to="/blog"
+              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium transition-colors ${
+                isBlogActive ? 'text-white bg-white/10' : 'text-slate-300 hover:text-white hover:bg-white/5'
               }`}
+            >
+              <BookOpen className="w-3.5 h-3.5 text-emerald-400" />
+              <span>Blog</span>
+            </NavLink>
+
+            <NavLink
+              to="/about"
+              className={({ isActive }) =>
+                `px-3.5 py-2 rounded-xl text-sm font-medium transition-colors ${
+                  isActive ? 'text-white bg-white/10' : 'text-slate-300 hover:text-white hover:bg-white/5'
+                }`
+              }
             >
               About
-            </Link>
-            <Link
+            </NavLink>
+
+            <NavLink
               to="/contact"
-              className={`px-3 py-2 rounded-xl text-xs font-semibold transition-all ${
-                location.pathname === '/contact'
-                  ? 'text-white bg-white/10'
-                  : 'text-slate-400 hover:text-white hover:bg-white/5'
-              }`}
+              className={({ isActive }) =>
+                `px-3.5 py-2 rounded-xl text-sm font-medium transition-colors ${
+                  isActive ? 'text-white bg-white/10' : 'text-slate-300 hover:text-white hover:bg-white/5'
+                }`
+              }
             >
               Contact
-            </Link>
+            </NavLink>
           </nav>
 
-          {/* Right Action Bar */}
-          <div className="flex items-center gap-3">
+          {/* Right CTA + Mobile Toggle */}
+          <div className="flex items-center gap-2.5">
             <Link
               to="/govt-exam-photo-resizer"
               className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-brand-500 hover:bg-brand-600 text-white transition-all shadow-md shadow-brand-500/20"
             >
-              <span>🇮🇳 Govt Exam Resizer</span>
-              <span className="text-[10px] bg-white/20 px-1.5 py-0.5 rounded font-semibold">1-Click</span>
+              <span>Exam Photo Resizer</span>
             </Link>
 
             <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
-              aria-label="Toggle Navigation Menu"
+              type="button"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              className="lg:hidden p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -305,81 +258,75 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-white/10 bg-slate-950 px-4 py-5 space-y-5 animate-fade-in max-h-[85vh] overflow-y-auto">
-          {/* Quick Home Mobile Link */}
-          <Link
-            to="/"
-            onClick={() => setMobileMenuOpen(false)}
-            className="flex items-center gap-2 p-2.5 rounded-xl bg-white/5 text-slate-200 text-xs font-semibold"
-          >
-            <Home className="w-4 h-4 text-brand-400" />
-            <span>OmniTasker Home</span>
-          </Link>
-
-          {CATEGORIES.map((cat) => (
-            <div key={cat.name} className="space-y-2">
-              <div className="flex items-center gap-2 text-xs font-bold text-slate-400 uppercase tracking-wider px-2">
-                <cat.icon className="w-4 h-4 text-brand-400" />
-                <span>{cat.name}</span>
-              </div>
-              <div className="space-y-1 pl-2">
-                {cat.items.map((item) => (
-                  <NavLink
-                    key={item.path}
-                    to={item.path}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={({ isActive }) =>
-                      `flex items-center justify-between p-2.5 rounded-xl text-xs font-medium transition-all ${
-                        isActive
-                          ? 'bg-brand-500/20 text-brand-300 font-semibold'
-                          : 'text-slate-300 hover:bg-white/5'
-                      }`
-                    }
-                  >
-                    <span>{item.name}</span>
-                    {item.badge && (
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-brand-500/20 text-brand-300 border border-brand-500/30">
-                        {item.badge}
-                      </span>
-                    )}
-                  </NavLink>
-                ))}
-              </div>
-            </div>
-          ))}
-
-          {/* Company links in mobile drawer */}
-          <div className="border-t border-white/10 pt-4 space-y-1">
+        <nav
+          aria-label="Mobile navigation"
+          className="lg:hidden border-t border-white/10 bg-slate-950 px-4 py-5 space-y-5 max-h-[82vh] overflow-y-auto"
+        >
+          <div className="grid grid-cols-2 gap-2">
             <Link
-              to="/about"
+              to="/"
               onClick={() => setMobileMenuOpen(false)}
-              className="block p-2 text-xs text-slate-400 hover:text-white"
+              className="p-2.5 rounded-xl bg-white/5 text-slate-100 text-sm font-semibold text-center"
             >
-              About OmniTasker
+              Home
             </Link>
             <Link
-              to="/contact"
+              to="/blog"
               onClick={() => setMobileMenuOpen(false)}
-              className="block p-2 text-xs text-slate-400 hover:text-white"
+              className="p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-200 text-sm font-semibold text-center"
             >
-              Contact Support
-            </Link>
-            <Link
-              to="/privacy-policy"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block p-2 text-xs text-slate-400 hover:text-white"
-            >
-              Privacy Policy
-            </Link>
-            <Link
-              to="/terms-of-service"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block p-2 text-xs text-slate-400 hover:text-white"
-            >
-              Terms of Service
+              Blog &amp; Guides
             </Link>
           </div>
-        </div>
+
+          {TOOL_GROUPS.map((group) => {
+            const GroupIcon = group.icon
+            return (
+              <div key={group.name} className="space-y-2">
+                <div className="flex items-center gap-2 text-xs font-bold text-slate-400 uppercase tracking-wider px-1">
+                  <GroupIcon className="w-4 h-4 text-brand-400" />
+                  <span>{group.name}</span>
+                </div>
+                <div className="space-y-1">
+                  {group.items.map((item) => (
+                    <NavLink
+                      key={item.path}
+                      to={item.path}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={({ isActive }) =>
+                        `block px-3 py-2.5 rounded-xl text-sm transition-colors ${
+                          isActive
+                            ? 'bg-brand-500/20 text-brand-200 font-semibold'
+                            : 'text-slate-300 hover:bg-white/5'
+                        }`
+                      }
+                    >
+                      {item.name}
+                    </NavLink>
+                  ))}
+                </div>
+              </div>
+            )
+          })}
+
+          <div className="border-t border-white/10 pt-4 grid grid-cols-2 gap-2 text-xs text-slate-400">
+            <Link to="/about" onClick={() => setMobileMenuOpen(false)} className="p-2 hover:text-white">
+              About Us
+            </Link>
+            <Link to="/contact" onClick={() => setMobileMenuOpen(false)} className="p-2 hover:text-white">
+              Contact
+            </Link>
+            <Link to="/privacy-policy" onClick={() => setMobileMenuOpen(false)} className="p-2 hover:text-white">
+              Privacy Policy
+            </Link>
+            <Link to="/terms-of-service" onClick={() => setMobileMenuOpen(false)} className="p-2 hover:text-white">
+              Terms of Service
+            </Link>
+            <Link to="/disclaimer" onClick={() => setMobileMenuOpen(false)} className="p-2 hover:text-white">
+              Disclaimer
+            </Link>
+          </div>
+        </nav>
       )}
     </header>
   )
