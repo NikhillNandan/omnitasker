@@ -45,8 +45,8 @@ export default function BlogArticle() {
       inLanguage: 'en-IN',
       author: {
         '@type': 'Organization',
-        name: article.author || 'OmniTasker Team',
-        url: 'https://omnitasker.co.in/about',
+        name: 'OmniTasker',
+        url: 'https://omnitasker.co.in/',
       },
       publisher: {
         '@type': 'Organization',
@@ -114,20 +114,58 @@ export default function BlogArticle() {
           <div className="flex flex-wrap items-center gap-4 text-xs text-slate-400 pt-1">
             <span className="inline-flex items-center gap-1.5">
               <User className="w-3.5 h-3.5 text-brand-400" />
-              <span>By <strong className="text-slate-200">{article.author}</strong></span>
+              <span>
+                By{' '}
+                <Link
+                  to="/about"
+                  className="text-slate-100 font-semibold hover:text-brand-300 underline decoration-white/20 underline-offset-2"
+                >
+                  {article.author || 'OmniTasker'}
+                </Link>{' '}
+                <span className="text-slate-400">(Independent developer)</span>
+              </span>
             </span>
             <span className="inline-flex items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5 text-emerald-400" />
               <span>Published {article.publishedDate}</span>
             </span>
             {article.updatedDate && article.updatedDate !== article.publishedDate && (
-              <span className="text-slate-500">Updated {article.updatedDate}</span>
+              <span className="text-slate-400">
+                Last reviewed: <strong className="text-emerald-300">{article.updatedDate}</strong>
+              </span>
             )}
             <span className="inline-flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5 text-slate-400" />
               <span>{article.readTime}</span>
             </span>
           </div>
+          {article.category === 'Govt Exams' && (
+            <div className="mt-4 p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs sm:text-sm text-amber-100 leading-relaxed">
+              <strong>Always follow the official notification:</strong>{' '}
+              Exam boards revise upload specs, live-photo rules, and KB limits across cycles.
+              {article.lastVerified && (
+                <>
+                  {' '}Reference figures in this guide were last verified in{' '}
+                  <strong>{article.lastVerified}</strong>.
+                </>
+              )}{' '}
+              Always confirm the exact rules inside the latest official notification PDF
+              {article.officialUrl && (
+                <>
+                  {' '}at{' '}
+                  <a
+                    href={article.officialUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline text-amber-200 hover:text-white font-semibold"
+                  >
+                    {article.officialLabel || article.officialUrl}
+                  </a>
+                </>
+              )}{' '}
+              before submitting your form.
+            </div>
+          )}
         </header>
 
         {/* Sections */}
@@ -206,6 +244,21 @@ export default function BlogArticle() {
                       </tbody>
                     </table>
                   </div>
+                )}
+                {section.links && section.links.length > 0 && (
+                  <ul className="space-y-2 pt-1 text-sm">
+                    {section.links.map((lnk, lIdx) => (
+                      <li key={lIdx} className="flex items-start gap-2">
+                        <ArrowRight className="w-4 h-4 text-brand-400 shrink-0 mt-0.5" />
+                        <Link
+                          to={lnk.to}
+                          className="text-brand-300 hover:text-brand-200 underline underline-offset-2 font-medium"
+                        >
+                          {lnk.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                 )}
               </section>
 

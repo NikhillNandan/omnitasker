@@ -15,7 +15,7 @@ export const BLOG_BATCH_1 = [
     category: 'Govt Exams',
     publishedDate: '2026-10-12',
     updatedDate: '2026-12-05',
-    author: 'OmniTasker Team',
+    author: 'OmniTasker',
     readTime: '6 min read',
     excerpt:
       'Why shrinking a 4 MB phone photo straight to 20 KB ruins sharpness—and the exact crop-resize-compress sequence that keeps faces and signatures crisp.',
@@ -133,8 +133,11 @@ export const BLOG_BATCH_1 = [
       'Practical guide to SSC CGL, CHSL, MTS, and GD photo and signature rules on ssc.gov.in—covering live photo capture, signature ink rules, KB limits, and how to avoid rejection.',
     category: 'Govt Exams',
     publishedDate: '2026-10-16',
-    updatedDate: '2026-12-08',
-    author: 'OmniTasker Team',
+    updatedDate: '2026-12-20',
+    lastVerified: 'December 2026',
+    officialUrl: 'https://ssc.gov.in/',
+    officialLabel: 'ssc.gov.in',
+    author: 'OmniTasker',
     readTime: '6 min read',
     excerpt:
       'Navigating ssc.gov.in live photo capture, clean running-hand signatures, and the exact checks that save SSC candidates from application rejection.',
@@ -246,8 +249,11 @@ export const BLOG_BATCH_1 = [
       'Clear checklist for UPSC Civil Services, NDA, CDS, and OTR photo and signature uploads—white background, clarity tips, Name & Date rules, and verifying the official notice.',
     category: 'Govt Exams',
     publishedDate: '2026-10-20',
-    updatedDate: '2026-12-08',
-    author: 'OmniTasker Team',
+    updatedDate: '2026-12-20',
+    lastVerified: 'December 2026',
+    officialUrl: 'https://upsconline.nic.in/',
+    officialLabel: 'upsconline.nic.in',
+    author: 'OmniTasker',
     readTime: '6 min read',
     excerpt:
       'How to prepare a crisp square UPSC photograph and signature without getting stuck in OTR validation loops or risking rejection over Name & Date rules.',
@@ -267,7 +273,7 @@ export const BLOG_BATCH_1 = [
       {
         heading: 'Typical UPSC photo checklist (always verify your cycle’s PDF)',
         paragraphs: [
-          'Across recent UPSC notifications, the portal has typically expected clear square JPG photographs with generous resolution—commonly between 350 × 350 pixels and 1000 × 1000 pixels, and roughly 20 KB to 300 KB (verify your exact cycle’s notice). Keep these fundamentals right regardless of small pixel updates:',
+          'Across recent UPSC notifications, the portal has typically expected clear square JPG photographs—commonly between 350 × 350 pixels and 1000 × 1000 pixels, and 20 KB to 200 KB (some exam windows note up to 300 KB; always verify your active notice), alongside a live webcam/QR photograph capture cross-check on upsconline.nic.in. Keep these fundamentals right regardless of small pixel updates:',
         ],
         bullets: [
           'Plain white background with no patterned curtains, studio gradients, or harsh shadows behind your ears.',
@@ -286,7 +292,7 @@ export const BLOG_BATCH_1 = [
       {
         heading: 'Preparing your UPSC signature (and triple-signature rule if applicable)',
         paragraphs: [
-          'For standard UPSC signature uploads, sign with dark black ink on plain white unruled paper. Certain recent UPSC OTR/application updates also instructed candidates to sign three times vertically on white paper and upload a single scanned JPG—check the exact instruction box on upsconline.nic.in for your active application.',
+          'Under UPSC’s triple signature rule on upsconline.nic.in, sign your name three times vertically (one below the other, with clear spacing) on plain white unlined paper using a black ink pen, scan all three into one JPG/JPEG file named signature.jpg, and keep it between 20 KB and 100 KB at 350 to 500 pixels. Always verify the exact active instruction box on upsconline.nic.in before uploading.',
           'Do not rush this step with a fading blue pen or ruled notebook page. A clean, dark black ink scan resized cleanly within the portal’s pixel and KB bounds stays sharp even when printed on admit cards and attendance sheets.',
         ],
       },
@@ -349,8 +355,11 @@ export const BLOG_BATCH_1 = [
       'Complete preparation guide for IBPS PO, Clerk, RRB, and SBI application uploads—photo, signature, left thumb impression, and handwritten declaration rules with official links.',
     category: 'Govt Exams',
     publishedDate: '2026-10-25',
-    updatedDate: '2026-12-08',
-    author: 'OmniTasker Team',
+    updatedDate: '2026-12-20',
+    lastVerified: 'December 2026',
+    officialUrl: 'https://www.ibps.in/',
+    officialLabel: 'ibps.in / sbi.co.in',
+    author: 'OmniTasker',
     readTime: '7 min read',
     excerpt:
       'Banking forms require four separate image uploads with different sizes and strict ink rules. Here is how to prepare every single one accurately.',

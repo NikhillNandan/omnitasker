@@ -6,7 +6,8 @@ export const SITE_CONFIG = {
   name: 'OmniTasker',
   url: 'https://omnitasker.co.in',
   email: 'omnitasker98@gmail.com',
-  author: 'OmniTasker Team',
+  author: 'OmniTasker',
+  authorRole: 'Independent developer',
   locale: 'en_IN',
   ogImage: 'https://omnitasker.co.in/og-image.png',
 

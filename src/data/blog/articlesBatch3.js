@@ -15,7 +15,7 @@ export const BLOG_BATCH_3 = [
     category: 'PDF Guides',
     publishedDate: '2026-11-11',
     updatedDate: '2026-12-08',
-    author: 'OmniTasker Team',
+    author: 'OmniTasker',
     readTime: '6 min read',
     excerpt:
       'Why spreadsheets break awkwardly across pages when converted to PDF—and how to prepare clean, readable GST, marklist, and report PDFs.',
@@ -112,7 +112,7 @@ export const BLOG_BATCH_3 = [
     category: 'PDF Guides',
     publishedDate: '2026-11-14',
     updatedDate: '2026-12-08',
-    author: 'OmniTasker Team',
+    author: 'OmniTasker',
     readTime: '6 min read',
     excerpt:
       'Recruiters dislike opening six loose attachments. Learn the ideal document order, naming conventions, and quick size checks before sending a merged PDF.',
@@ -213,7 +213,7 @@ export const BLOG_BATCH_3 = [
     category: 'PDF Guides',
     publishedDate: '2026-11-17',
     updatedDate: '2026-12-08',
-    author: 'OmniTasker Team',
+    author: 'OmniTasker',
     readTime: '6 min read',
     excerpt:
       'Why a 3-page scanned PDF can suddenly weigh 14 MB—and how to bring it down to portal-ready KB sizes without blurring important seals or digits.',
@@ -251,7 +251,7 @@ export const BLOG_BATCH_3 = [
           },
           {
             title: 'Start with Recommended (balanced) compression',
-            desc: 'Drop the PDF into OmniTasker’s PDF Compressor and run balanced optimization first. Many scanned files shrink by 50–70% immediately while staying crisp.',
+            desc: 'Drop the PDF into OmniTasker’s PDF Compressor to strip unneeded metadata and pack object streams via pdf-lib. For image-heavy camera scans, compress the page photos first in our Image Compressor and rebuild via Images to PDF Maker.',
           },
           {
             title: 'Step up strength only if needed',
@@ -308,7 +308,7 @@ export const BLOG_BATCH_3 = [
     category: 'PDF Guides',
     publishedDate: '2026-11-20',
     updatedDate: '2026-12-08',
-    author: 'OmniTasker Team',
+    author: 'OmniTasker',
     readTime: '6 min read',
     excerpt:
       'Simple daylight shooting habits, page ordering tricks, and browser-based conversion to turn messy gallery photos into neat printable A4 PDFs.',

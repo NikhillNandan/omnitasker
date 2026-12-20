@@ -15,7 +15,7 @@ export const BLOG_BATCH_4 = [
     category: 'Image Guides',
     publishedDate: '2026-11-23',
     updatedDate: '2026-12-08',
-    author: 'OmniTasker Team',
+    author: 'OmniTasker',
     readTime: '6 min read',
     excerpt:
       'How to prepare a passport photo or scanned signature at home with a plain white background—and avoid common edge and file-format mistakes.',
@@ -107,7 +107,7 @@ export const BLOG_BATCH_4 = [
     category: 'Business & Dev',
     publishedDate: '2026-11-26',
     updatedDate: '2026-12-08',
-    author: 'OmniTasker Team',
+    author: 'OmniTasker',
     readTime: '6 min read',
     excerpt:
       'Stop paying for "dynamic" QR trials that stop working after 14 days. Learn how standard upi://pay QR codes work and how to print crisp SVG standees safely.',
@@ -203,7 +203,7 @@ export const BLOG_BATCH_4 = [
     category: 'Business & Dev',
     publishedDate: '2026-11-29',
     updatedDate: '2026-12-08',
-    author: 'OmniTasker Team',
+    author: 'OmniTasker',
     readTime: '7 min read',
     excerpt:
       'Why JSON rejects JavaScript habits like trailing commas and single quotes—plus a quick troubleshooting checklist for broken API responses.',
@@ -294,7 +294,7 @@ export const BLOG_BATCH_4 = [
     category: 'Privacy & Safety',
     publishedDate: '2026-12-01',
     updatedDate: '2026-12-08',
-    author: 'OmniTasker Team',
+    author: 'OmniTasker',
     readTime: '6 min read',
     excerpt:
       'Not all "free online PDF tools" work the same way under the hood. Learn how to tell in 10 seconds whether a site uploads your file or processes it privately on your device.',

@@ -28,6 +28,18 @@ export default function ToolEditorialContent({ guide }) {
 
       {/* Intro: What it does & who it is for */}
       <section className="glass-card p-6 sm:p-8 border border-white/10 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/8 text-xs text-slate-400">
+          <span>
+            By{' '}
+            <Link to="/about" className="text-slate-100 font-semibold hover:text-brand-300 underline decoration-white/20 underline-offset-2">
+              {guide.author || 'OmniTasker'}
+            </Link>{' '}
+            <span className="text-slate-400">({guide.authorRole || 'Independent developer'})</span>
+          </span>
+          <span>
+            Last reviewed: <strong className="text-emerald-300">{guide.lastReviewed || 'December 2026'}</strong>
+          </span>
+        </div>
         <div className="flex items-center gap-2.5">
           <BookOpen className="w-5 h-5 text-brand-400 shrink-0" />
           <h2 className="font-display font-bold text-xl sm:text-2xl text-slate-100">
@@ -92,11 +104,8 @@ export default function ToolEditorialContent({ guide }) {
             <h2 className="font-display font-bold text-xl sm:text-2xl text-slate-100">
               Official photo and signature requirement guide (India)
             </h2>
-            <p className="text-xs sm:text-sm text-amber-200/90 bg-amber-500/10 border border-amber-500/25 rounded-xl p-3.5 leading-relaxed">
-              <strong>Important note:</strong> Recruitment boards periodically revise photo dimensions,
-              file size limits, live-capture rules, and date-stamp formats between exam cycles. Always
-              verify the exact numbers against the latest official notification PDF for your exam
-              year before clicking final submit.
+            <p className="text-xs sm:text-sm text-amber-200/95 bg-amber-500/10 border border-amber-500/30 rounded-xl p-4 leading-relaxed">
+              <strong>Always follow the official notification:</strong> Recruitment boards periodically revise photo dimensions, live-capture rules, Name &amp; Date stamps, and KB ceilings between exam cycles. The tables below were last verified in <strong>{guide.lastReviewed || 'December 2026'}</strong> against publicly published official guidelines—always confirm the exact numbers inside the active notification PDF for your exam year before clicking final submit.
             </p>
           </div>
           <div className="grid gap-4">
@@ -106,9 +115,16 @@ export default function ToolEditorialContent({ guide }) {
                 className="p-5 rounded-2xl bg-slate-900/60 border border-white/10 space-y-3"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                  <h3 className="font-display font-bold text-base sm:text-lg text-slate-100">
-                    {exam.name}
-                  </h3>
+                  <div>
+                    <h3 className="font-display font-bold text-base sm:text-lg text-slate-100">
+                      {exam.name}
+                    </h3>
+                    {exam.lastVerified && (
+                      <span className="inline-block text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 mt-1">
+                        Last verified: {exam.lastVerified}
+                      </span>
+                    )}
+                  </div>
                   {exam.officialUrl && (
                     <a
                       href={exam.officialUrl}

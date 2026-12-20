@@ -57,7 +57,7 @@ export default function BlogIndex() {
       <header className="text-center max-w-3xl mx-auto space-y-4 mb-10">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
           <BookOpen className="w-3.5 h-3.5" />
-          <span>{ALL_ARTICLES.length} Original Guides by OmniTasker Team</span>
+          <span>{ALL_ARTICLES.length} Original Guides by OmniTasker · Independent developer</span>
         </div>
         <h1 className="font-display text-3xl sm:text-5xl font-extrabold text-slate-100 tracking-tight leading-tight">
           Practical Guides &amp; <span className="gradient-text">How-To Articles</span>
@@ -147,7 +147,7 @@ export default function BlogIndex() {
                 <div className="flex items-center gap-3">
                   <span className="inline-flex items-center gap-1">
                     <User className="w-3 h-3 text-slate-500" />
-                    {article.author}
+                    <span>{article.author} · Independent developer</span>
                   </span>
                   <span className="inline-flex items-center gap-1">
                     <Calendar className="w-3 h-3 text-slate-500" />

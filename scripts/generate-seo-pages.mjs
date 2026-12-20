@@ -44,13 +44,16 @@ function headerHtml() {
     <header style="background:#090d16;border-bottom:1px solid rgba(255,255,255,0.1);padding:16px 24px;">
       <div style="max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">
         <a href="/" style="color:#fff;text-decoration:none;font-weight:800;font-size:20px;">OmniTasker</a>
-        <nav aria-label="Primary navigation" style="display:flex;gap:18px;flex-wrap:wrap;font-size:14px;">
+        <nav aria-label="Primary navigation" style="display:flex;gap:16px;flex-wrap:wrap;font-size:14px;">
           <a href="/" style="color:#cbd5e1;text-decoration:none;">Home</a>
           <a href="/govt-exam-photo-resizer" style="color:#cbd5e1;text-decoration:none;">Exam Photo Resizer</a>
           <a href="/pdf-to-word" style="color:#cbd5e1;text-decoration:none;">PDF to Word</a>
           <a href="/blog" style="color:#34d399;text-decoration:none;font-weight:600;">Blog</a>
           <a href="/about" style="color:#cbd5e1;text-decoration:none;">About</a>
           <a href="/contact" style="color:#cbd5e1;text-decoration:none;">Contact</a>
+          <a href="/privacy-policy" style="color:#94a3b8;text-decoration:none;">Privacy Policy</a>
+          <a href="/terms-of-service" style="color:#94a3b8;text-decoration:none;">Terms</a>
+          <a href="/disclaimer" style="color:#94a3b8;text-decoration:none;">Disclaimer</a>
         </nav>
       </div>
     </header>`
@@ -149,14 +152,14 @@ function injectHeadMetadata(baseHtml, { title, description, keywords, canonicalU
   const extraMeta = []
   if (ogType === 'article' && publishedTime) {
     extraMeta.push(`    <meta property="article:published_time" content="${esc(publishedTime)}" />`)
-    extraMeta.push(`    <meta property="article:author" content="OmniTasker Team" />`)
+    extraMeta.push(`    <meta property="article:author" content="OmniTasker" />`)
   }
   if (ogType === 'article' && modifiedTime) {
     extraMeta.push(`    <meta property="article:modified_time" content="${esc(modifiedTime)}" />`)
   }
 
-  // Strip base WebSite JSON-LD on subpages so each page has clean, exact structured data
-  html = html.replace(/\s*<!-- Structured Data: WebSite -->\s*<script type="application\/ld\+json" data-seo-schema="base">[\s\S]*?<\/script>/i, '')
+  // Strip base WebSite & Organization JSON-LD on subpages so each page emits only its exact structured data
+  html = html.replace(/\s*<!-- Structured Data: WebSite & Organization -->[\s\S]*?<\/script>\s*<script type="application\/ld\+json" data-seo-schema="org">[\s\S]*?<\/script>/i, '')
 
   const schemaTags = schemas
     .filter(Boolean)
@@ -182,7 +185,7 @@ function renderToolBody(guide) {
     .map(
       (ex) => `
       <div style="margin-bottom:20px;padding:18px;border:1px solid rgba(255,255,255,0.1);border-radius:12px;">
-        <h3 style="font-size:18px;color:#f8fafc;margin:0 0 8px 0;">${esc(ex.name)}</h3>
+        <h3 style="font-size:18px;color:#f8fafc;margin:0 0 6px 0;">${esc(ex.name)}${ex.lastVerified ? ` <span style="font-size:12px;color:#6ee7b7;">(Last verified: ${esc(ex.lastVerified)})</span>` : ''}</h3>
         <p style="font-size:14px;color:#cbd5e1;margin:0 0 10px 0;">${esc(ex.summary)} ${
           ex.officialUrl
             ? `<a href="${esc(ex.officialUrl)}" rel="noopener noreferrer" style="color:#818cf8;">${esc(ex.officialLabel || ex.officialUrl)}</a>`
@@ -218,7 +221,7 @@ function renderToolBody(guide) {
   return `
     ${headerHtml()}
     <main style="max-width:940px;margin:32px auto;padding:0 20px;font-family:Inter,system-ui,sans-serif;color:#e2e8f0;line-height:1.65;">
-      <p style="font-size:12px;color:#94a3b8;"><a href="/" style="color:#94a3b8;">Home</a> &rsaquo; ${esc(guide.title.split('–')[0].trim())}</p>
+      <p style="font-size:12px;color:#94a3b8;"><a href="/" style="color:#94a3b8;">Home</a> &rsaquo; ${esc(guide.title.split('–')[0].trim())} &bull; By <a href="/about" style="color:#cbd5e1;">${esc(guide.author || 'OmniTasker')}</a> (Independent developer) &bull; Last reviewed: ${esc(guide.lastReviewed || 'December 2026')}</p>
       <h1 style="font-size:32px;color:#f8fafc;line-height:1.25;margin:12px 0;">${esc(guide.title.split('|')[0].trim())}</h1>
       <p style="font-size:16px;color:#cbd5e1;margin-bottom:24px;">${esc(guide.description)}</p>
 
@@ -237,7 +240,7 @@ function renderToolBody(guide) {
         <ol>${guide.steps.map((s) => `<li><strong>${esc(s.title)}:</strong> ${esc(s.desc)}</li>`).join('')}</ol>
       </section>
 
-      ${examHtml ? `<section style="margin-bottom:28px;"><h2 style="font-size:22px;color:#f8fafc;">Official photo and signature requirement guide (India)</h2>${examHtml}</section>` : ''}
+      ${examHtml ? `<section style="margin-bottom:28px;"><h2 style="font-size:22px;color:#f8fafc;">Official photo and signature requirement guide (India)</h2><p style="padding:12px;border:1px solid rgba(245,158,11,0.35);border-radius:10px;background:rgba(245,158,11,0.08);font-size:14px;color:#fde68a;"><strong>Always follow the official notification:</strong> Recruitment boards periodically revise photo dimensions, live-capture rules, Name &amp; Date stamps, and KB ceilings between exam cycles. Always verify against the latest official notification PDF before submitting.</p>${examHtml}</section>` : ''}
 
       <section style="margin-bottom:28px;">
         <h2 style="font-size:22px;color:#f8fafc;">Practical tips</h2>
@@ -288,7 +291,10 @@ function renderArticleBody(article) {
               .join('')}</tbody>
           </table>`
         : ''
-      return `<section style="margin-bottom:26px;"><h2 style="font-size:22px;color:#f8fafc;">${esc(sec.heading)}</h2>${paras}${steps}${bullets}${table}</section>`
+      const links = sec.links
+        ? `<ul>${sec.links.map((l) => `<li><a href="${esc(l.to)}" style="color:#818cf8;">${esc(l.label)}</a></li>`).join('')}</ul>`
+        : ''
+      return `<section style="margin-bottom:26px;"><h2 style="font-size:22px;color:#f8fafc;">${esc(sec.heading)}</h2>${paras}${steps}${bullets}${table}${links}</section>`
     })
     .join('')
 
@@ -300,7 +306,8 @@ function renderArticleBody(article) {
         <header style="margin-bottom:24px;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:18px;">
           <h1 style="font-size:32px;color:#f8fafc;line-height:1.25;margin:8px 0 12px 0;">${esc(article.title)}</h1>
           <p style="font-size:16px;color:#cbd5e1;margin:0 0 10px 0;">${esc(article.excerpt)}</p>
-          <p style="font-size:13px;color:#94a3b8;margin:0;">By ${esc(article.author)} &bull; Published ${esc(article.publishedDate)} &bull; ${esc(article.readTime)}</p>
+          <p style="font-size:13px;color:#94a3b8;margin:0;">By <a href="/about" style="color:#cbd5e1;">${esc(article.author || 'OmniTasker')}</a> (Independent developer) &bull; Published ${esc(article.publishedDate)}${article.updatedDate && article.updatedDate !== article.publishedDate ? ` &bull; Last reviewed ${esc(article.updatedDate)}` : ''} &bull; ${esc(article.readTime)}</p>
+          ${article.category === 'Govt Exams' ? `<p style="margin:12px 0 0 0;padding:12px;border:1px solid rgba(245,158,11,0.35);border-radius:10px;background:rgba(245,158,11,0.08);font-size:13px;color:#fde68a;"><strong>Always follow the official notification:</strong> Reference figures${article.lastVerified ? ` last verified in ${esc(article.lastVerified)}` : ''}. Confirm active rules at ${article.officialUrl ? `<a href="${esc(article.officialUrl)}" rel="noopener noreferrer" style="color:#fde68a;">${esc(article.officialLabel || article.officialUrl)}</a>` : 'the official portal'} before final submission.</p>` : ''}
         </header>
         ${sectionsHtml}
         ${
@@ -320,33 +327,47 @@ function renderArticleBody(article) {
 const TRUST_PAGES = [
   {
     path: '/about',
-    title: 'About OmniTasker – Mission, How Our Tools Work & Why They Are Free',
-    description: 'Learn who runs OmniTasker, why all 12 utilities are free, and how browser-based processing protects Indian students, job applicants, and professionals.',
+    title: 'About OmniTasker – Independent Developer, Editorial Policy & Privacy',
+    description: 'OmniTasker is built and maintained by an independent developer in India. Read how the browser-based tools work, why the guides can be trusted, and how errors are corrected.',
     type: 'AboutPage',
+    includeOrgSchema: true,
     h1: 'About OmniTasker',
     sections: [
       {
-        h2: 'Who runs OmniTasker?',
-        p: 'OmniTasker (omnitasker.co.in) is built and maintained independently by the OmniTasker Team, a small India-based web engineering initiative focused on straightforward, everyday digital utilities for students, competitive exam applicants, small businesses, and developers. We started the project after seeing friends and students struggle with cyber cafés, paywalled converter sites, and risky cloud uploads for Aadhaar, PAN, and marksheet scans.',
+        h2: 'About the creator',
+        paragraphs: [
+          'OmniTasker is built and maintained by an independent developer based in India. The developer is a computer science graduate-to-be who also builds websites and wanted a simpler, safer way to handle routine online document and image work.',
+          'The site started out of a very ordinary frustration. While filling government exam and admission forms, photo and signature uploads kept getting rejected for small technical reasons: a JPG landing a couple of kilobytes over the cap, a wrong width-to-height ratio, or a greyish phone shadow behind black ink on white paper. Searching for a quick fix mostly led to two annoying options—websites that uploaded personal IDs, marksheets, and signatures to remote servers, or tools cluttered with paywalls, watermarks, login walls, and pop-up ads.',
+          'OmniTasker takes the opposite approach. Every utility on this site runs directly inside the web browser on the visitor’s own phone or computer. Files are processed locally in memory and are never uploaded to OmniTasker’s servers, so private documents stay on the device that opened them. No account, subscription, or watermark sits in the way of a download.',
+          'The site continues to grow steadily as a practical project alongside ongoing studies and web development work, focusing on clear tools and honest guides written for Indian students and job applicants.',
+        ],
       },
       {
-        h2: 'Our mission',
-        p: 'Our mission is to make routine document and image tasks fast, private, and genuinely free without dark patterns, surprise paywalls, forced email sign-ups, or watermarks.',
+        h2: 'Why you can trust these guides',
+        paragraphs: [
+          'Exam upload specifications for SSC, UPSC, IBPS, SBI, GATE, NEET, JEE, PAN, and Indian passports are checked against publicly available official notices and portals rather than copied blindly from old blogs. Every exam guide shows a visible Last verified date and links straight to the relevant official website (such as ssc.gov.in, upsconline.nic.in, ibps.in, sbi.co.in, gate2027.iitm.ac.in, nta.ac.in, and passportindia.gov.in).',
+          'Readers who spot an outdated rule, broken link, or factual error can email omnitasker98@gmail.com. Verified corrections are updated on the page with a fresh review date.',
+        ],
       },
       {
-        h2: 'How our tools work under the hood',
-        p: 'Every tool executes inside your web browser using open JavaScript libraries (PDF.js, pdf-lib, Mammoth, SheetJS, jsPDF, qrcode, and HTML5 Canvas). Your files never upload to external servers—they stay inside device memory and clear automatically when you close the tab. Because we avoid cloud conversion server costs, all 12 tools remain free forever.',
+        h2: 'Content and editorial policy',
+        paragraphs: [
+          'Every guide on OmniTasker is written to help a reader finish a specific task accurately without filler, clickbait, or invented numbers. Where an exam board changes pixel ranges, live-capture rules, or KB limits from cycle to cycle, reference figures are marked as typical and readers are instructed to follow the current official notification PDF. File-size examples reflect real local tests against the actual code powering this site. Dates are never backdated.',
+          'OmniTasker is completely independent and is not affiliated with UPSC, SSC, NTA, IBPS, SBI, any IIT/IISc GATE organising committee, Protean (NSDL), UTIITSL, Passport Seva, or any government department.',
+        ],
       },
       {
-        h2: 'Contact the team',
-        p: 'Questions, bug reports, or updated exam notification links can be sent to omnitasker98@gmail.com or via the Contact page. We normally respond within 24–48 business hours (IST).',
+        h2: 'How we handle your files',
+        paragraphs: [
+          'All 12 utilities (PDF to Word, Word to PDF, Excel to PDF, Images to PDF Maker, PDF Compressor, Merge PDF, Govt Exam Photo Resizer, Image Resizer, Background Remover, Image Compressor, QR Generator, and JSON Formatter) process inputs locally inside the browser via JavaScript and HTML5 Canvas APIs. Zero bytes are transmitted to OmniTasker servers, and closing or refreshing the tab clears working memory automatically. Standard hosting logs, cookies, and contact-form messages are covered in the Privacy Policy.',
+        ],
       },
     ],
   },
   {
     path: '/contact',
     title: 'Contact OmniTasker – Support, Bug Reports & Suggestions',
-    description: 'Contact the OmniTasker Team for technical help, exam notice corrections, feedback, or inquiries at omnitasker98@gmail.com.',
+    description: 'Contact OmniTasker for technical help, exam notice corrections, feedback, or inquiries at omnitasker98@gmail.com.',
     type: 'ContactPage',
     h1: 'Contact OmniTasker',
     sections: [
@@ -481,10 +502,25 @@ function main() {
         </ul>
       </section>
       <section style="margin-bottom:40px;">
-        <h2 style="font-size:24px;color:#f8fafc;">20 Original Practical Guides</h2>
+        <h2 style="font-size:24px;color:#f8fafc;">Popular Exam Guides</h2>
+        <ul style="line-height:1.9;">
+          <li><a href="/blog/ssc-cgl-chsl-photo-signature-requirements" style="color:#fde68a;font-weight:600;">SSC CGL &amp; CHSL Photo and Signature Guide</a></li>
+          <li><a href="/blog/upsc-otr-photo-signature-guidelines" style="color:#fde68a;font-weight:600;">UPSC OTR Photo &amp; Triple Signature Guide</a></li>
+          <li><a href="/blog/ibps-sbi-bank-photo-signature-declaration-guide" style="color:#fde68a;font-weight:600;">IBPS &amp; SBI 4-Slot Upload Guide</a></li>
+          <li><a href="/blog/gate-exam-photo-signature-requirements" style="color:#fde68a;font-weight:600;">GATE 2027 Photo &amp; Signature Specs</a></li>
+          <li><a href="/blog/neet-ug-photo-postcard-signature-guide" style="color:#fde68a;font-weight:600;">NEET UG Passport &amp; 4&quot;&times;6&quot; Postcard Guide</a></li>
+          <li><a href="/blog/pan-card-and-indian-passport-photo-size-guide" style="color:#fde68a;font-weight:600;">PAN Card &amp; Indian Passport Photo Guide</a></li>
+        </ul>
+      </section>
+      <section style="margin-bottom:40px;">
+        <h2 style="font-size:24px;color:#f8fafc;">Latest 6 Practical Guides</h2>
         <p><a href="/blog" style="color:#34d399;font-weight:600;">Browse all 20 guides on the OmniTasker Blog &rarr;</a></p>
         <ul style="line-height:1.9;">
-          ${ALL_ARTICLES.map((a) => `<li><a href="/blog/${esc(a.slug)}" style="color:#34d399;">${esc(a.title)}</a></li>`).join('')}
+          ${[...ALL_ARTICLES]
+            .sort((a, b) => (b.publishedDate || '').localeCompare(a.publishedDate || ''))
+            .slice(0, 6)
+            .map((a) => `<li><a href="/blog/${esc(a.slug)}" style="color:#34d399;">${esc(a.title)}</a> (${esc(a.publishedDate)})</li>`)
+            .join('')}
         </ul>
       </section>
     </main>
@@ -531,7 +567,7 @@ function main() {
     ${headerHtml()}
     <main style="max-width:1000px;margin:32px auto;padding:0 20px;font-family:Inter,system-ui,sans-serif;color:#e2e8f0;line-height:1.65;">
       <h1 style="font-size:34px;color:#f8fafc;">Practical Guides &amp; How-To Articles</h1>
-      <p style="font-size:16px;color:#cbd5e1;">20 original guides written by the OmniTasker Team for Indian students, job applicants, small businesses, and developers.</p>
+      <p style="font-size:16px;color:#cbd5e1;">20 original guides written by <a href="/about" style="color:#818cf8;">OmniTasker</a> (Independent developer) for Indian students, job applicants, small businesses, and developers.</p>
       <ul>
         ${ALL_ARTICLES.map(
           (a) =>
@@ -566,7 +602,7 @@ function main() {
         datePublished: article.publishedDate,
         dateModified: article.updatedDate || article.publishedDate,
         inLanguage: 'en-IN',
-        author: { '@type': 'Organization', name: article.author, url: `${SITE_URL}/about` },
+        author: { '@type': 'Organization', name: 'OmniTasker', url: `${SITE_URL}/` },
         publisher: { '@type': 'Organization', name: 'OmniTasker', url: `${SITE_URL}/` },
         mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
         image: `${SITE_URL}/og-image.png`,
@@ -614,6 +650,19 @@ function main() {
         description: tp.description,
         inLanguage: 'en-IN',
       },
+      ...(tp.includeOrgSchema
+        ? [
+            {
+              '@context': 'https://schema.org',
+              '@type': 'Organization',
+              name: 'OmniTasker',
+              url: `${SITE_URL}/`,
+              email: 'omnitasker98@gmail.com',
+              description:
+                'Independent browser-based utility site built for Indian students, job applicants, small businesses, and developers.',
+            },
+          ]
+        : []),
       {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
@@ -627,7 +676,15 @@ function main() {
       ${headerHtml()}
       <main style="max-width:860px;margin:32px auto;padding:0 20px;font-family:Inter,system-ui,sans-serif;color:#e2e8f0;line-height:1.7;">
         <h1 style="font-size:32px;color:#f8fafc;">${esc(tp.h1)}</h1>
-        ${tp.sections.map((s) => `<section style="margin-bottom:22px;"><h2 style="font-size:20px;color:#f8fafc;">${esc(s.h2)}</h2><p style="font-size:15px;color:#cbd5e1;">${esc(s.p)}</p></section>`).join('')}
+        ${tp.sections
+          .map((s) => {
+            const paras = s.paragraphs ? s.paragraphs : [s.p]
+            return `<section style="margin-bottom:22px;"><h2 style="font-size:20px;color:#f8fafc;">${esc(s.h2)}</h2>${paras
+              .filter(Boolean)
+              .map((p) => `<p style="font-size:15px;color:#cbd5e1;">${esc(p)}</p>`)
+              .join('')}</section>`
+          })
+          .join('')}
       </main>
       ${footerHtml()}`
     writeRouteHtml(

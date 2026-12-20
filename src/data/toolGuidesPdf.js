@@ -16,7 +16,7 @@ export const TOOL_GUIDES_PDF = {
     overviewHeading: 'What the PDF to Word Converter does (and who it helps)',
     overviewParagraphs: [
       'A PDF is great for sharing a final document that should look the same on every phone and laptop, but it is frustrating when you need to edit a single paragraph, fix a spelling mistake in your CV, or reuse text from a college syllabus. OmniTasker’s PDF to Word Converter reads the text layer inside your PDF right inside your web browser and packages it into a standard, editable Microsoft Word (.docx) file.',
-      'Unlike cloud converters that ask you to upload your file to a remote server and wait in a queue, the entire extraction happens locally in your device memory using Mozilla PDF.js and the OpenXML (.docx) builder. You can also review and tidy up the extracted text in the built-in editor before you download the final Word file, which saves time when you want to trim headers, page numbers, or stray line breaks.',
+      'Unlike cloud converters that ask you to upload your file to a remote server and wait in a queue, the entire extraction happens locally in your device memory using Mozilla PDF.js (`pdfjs-dist`, with `getTextContent()` grouping lines by vertical coordinate and de-hyphenating broken line wraps) and the OpenXML (.docx) builder. You can also review and tidy up the extracted text in the built-in editor before you download the final Word file, which saves time when you want to trim headers, page numbers, or stray line breaks.',
       'Keep in mind one honest limitation of any browser-based converter: it works best on text-based PDFs (files exported from Word, Google Docs, LibreOffice, or websites). If a PDF is actually a flat camera scan of paper with no selectable text layer, there are no embedded characters to extract without OCR software.',
     ],
     whoIsItFor: [
@@ -127,8 +127,8 @@ export const TOOL_GUIDES_PDF = {
     overviewHeading: 'Why convert Word (.docx) documents to PDF?',
     overviewParagraphs: [
       'A Word document looks slightly different on almost every computer depending on which version of Microsoft Word, LibreOffice, or Google Docs is installed and whether a font is missing. Converting your .docx file to PDF locks your text, headings, and layout into a portable format that opens cleanly on Android phones, iPhones, recruiter portals, and print-shop desktops alike.',
-      'OmniTasker’s Word to PDF Converter parses your .docx archive directly in your browser using Mammoth.js and generates an A4 PDF right on your device. Because nothing is uploaded to a conversion queue, resumes, internship reports, NOC letters, and university assignments convert in seconds without risking privacy.',
-      'This tool supports modern .docx files (Microsoft Word 2007 and newer, as well as .docx files exported from Google Docs and LibreOffice). If you still have an older binary .doc file, open it once in Word or Google Docs and save it as .docx before converting.',
+      'OmniTasker’s Word to PDF Converter parses your .docx archive directly in your browser using Mammoth.js and wraps the extracted text cleanly onto A4 pages using `pdf-lib` right on your device. Because nothing is uploaded to a conversion queue, text-based resumes, draft letters, and simple assignments convert quickly without risking privacy.',
+      'Be aware of one honest technical limitation of this client-side converter: it currently outputs clean plain-text A4 PDFs using the built-in Helvetica font (WinAnsi Latin encoding). Complex Word elements such as embedded images, shaded multi-column tables, custom fonts, and non-Latin scripts like Hindi/Devanagari are stripped or simplified to plain Latin text. For graphic-heavy or Devanagari Word documents, use Microsoft Word or LibreOffice’s built-in Save as PDF option, and use our PDF tools to merge or tidy them.',
     ],
     whoIsItFor: [
       'Final-year students and freshers submitting resumes and cover letters to campus placement portals.',
@@ -459,8 +459,8 @@ export const TOOL_GUIDES_PDF = {
     overviewHeading: 'Why shrink PDF file sizes—and how browser compression works',
     overviewParagraphs: [
       'A PDF that contains scanned marksheets, identity cards, or embedded camera photos can easily balloon to 8 MB or 20 MB, even when it is only three pages long. Most recruitment portals in India enforce strict upload caps—often 100 KB, 200 KB, 500 KB, or 1 MB per PDF—and email attachments above 25 MB bounce outright.',
-      'OmniTasker’s PDF Compressor lowers file weight directly in your browser by re-encoding oversized embedded page graphics at controlled resolution and JPEG quality while preserving readability. You can pick lighter compression when clarity matters most (such as small serial numbers on certificates) or stronger compression when a portal demands a strict KB ceiling.',
-      'Because this happens entirely on your own device without uploading files to a remote compression farm, confidential PDFs like Aadhaar copies, ITR acknowledgements, bank statements, and signed contracts remain private from start to finish.',
+      'OmniTasker’s PDF Compressor loads your PDF inside your browser with `pdf-lib`, strips unneeded document metadata fields (title, author, subject, keywords), and re-saves the PDF using compressed object streams (`useObjectStreams: true`). It runs completely locally without uploading anything to a remote compression farm, so confidential PDFs like Aadhaar copies, ITR acknowledgements, and signed contracts stay private from start to finish.',
+      'Here is the honest technical limitation to know upfront: this client-side tool does **not** re-encode or downsample embedded high-resolution JPEG/PNG images inside an already-built PDF. On metadata-heavy or unpacked text PDFs it delivers strong reductions (for instance, in our own local test, a 5-page metadata-heavy PDF dropped from 17.4 KB to 5.1 KB—a 70.4% saving). On phone-scan PDFs where huge camera photos account for 95% of file weight, shrinking those photos first in our Image Compressor and rebuilding the PDF via Images to PDF Maker will give dramatically smaller file sizes.',
     ],
     whoIsItFor: [
       'Job applicants fitting scanned degree certificates, caste certificates, and NOCs under portal limits.',
@@ -505,15 +505,15 @@ export const TOOL_GUIDES_PDF = {
     faqs: [
       {
         q: 'How much smaller can a PDF get?',
-        a: 'Scanned PDFs and photo-heavy reports commonly shrink by 40% to 80%, depending on their original resolution and your chosen compression level. Text-only PDFs are already compact and shrink much less.',
+        a: 'It depends on what makes your PDF heavy. Because our browser compressor strips metadata and packs object streams with pdf-lib (without downsampling embedded photos), unpacked or metadata-heavy text PDFs can drop sharply—our local 5-page test file fell from 17.4 KB to 5.1 KB (70.4%). Image-heavy phone scans may shrink very little unless you compress the photos first and rebuild via Images to PDF Maker.',
       },
       {
-        q: 'Will compressing make my certificates or marksheets blurry?',
-        a: 'With the Recommended setting, text and stamps usually stay crisp on normal screens and prints. Always open the downloaded file and zoom in on small serial numbers before submitting.',
+        q: 'Will compressing my PDF change embedded photo quality?',
+        a: 'No. Because this tool strips metadata and packs PDF object streams without re-compressing embedded images, vector text, seals, and embedded photos keep their original sharpness.',
       },
       {
-        q: 'Can I compress a PDF to under 100 KB or 200 KB?',
-        a: 'Single-page scans can often reach 100–200 KB using stronger compression. Multi-page photo PDFs may need to be split into separate files or compressed from lower-resolution source images to stay legible under 200 KB.',
+        q: 'How should I shrink a scanned PDF under 100 KB or 200 KB if object-stream packing is not enough?',
+        a: 'Extract or take the original page photos, compress each photo with OmniTasker’s Image Compressor (targeting a lighter resolution/KB), and re-combine them cleanly using Images to PDF Maker.',
       },
       {
         q: 'Does it work on password-protected bank statement PDFs?',

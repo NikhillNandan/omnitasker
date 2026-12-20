@@ -1,10 +1,27 @@
 import { TOOL_GUIDES_PDF } from './toolGuidesPdf.js'
 import { TOOL_GUIDES_IMAGE_DEV } from './toolGuidesImageDev.js'
+import { TOOL_GUIDE_EXPANSIONS } from './toolGuideExpansions.js'
 
-export const TOOL_GUIDES = {
+const RAW_TOOL_GUIDES = {
   ...TOOL_GUIDES_PDF,
   ...TOOL_GUIDES_IMAGE_DEV,
 }
+
+export const TOOL_GUIDES = Object.fromEntries(
+  Object.entries(RAW_TOOL_GUIDES).map(([id, guide]) => {
+    const extra = TOOL_GUIDE_EXPANSIONS[id]
+    return [
+      id,
+      {
+        ...guide,
+        lastReviewed: 'December 2026',
+        author: 'OmniTasker',
+        authorRole: 'Independent developer',
+        overviewParagraphs: extra ? [...guide.overviewParagraphs, ...extra] : guide.overviewParagraphs,
+      },
+    ]
+  })
+)
 
 export const TOOL_GUIDE_LIST = Object.values(TOOL_GUIDES)
 

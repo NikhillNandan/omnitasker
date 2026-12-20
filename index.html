@@ -10,7 +10,7 @@
     <meta name="keywords" content="omnitasker, pdf to word converter, word to pdf, excel to pdf, govt exam photo resizer, ssc signature resizer, upsc photo resizer, image compressor, background remover, merge pdf, qr code generator, json formatter" />
     <meta name="robots" content="index, follow" />
     <meta name="google-site-verification" content="google1ce2cae77d515b33" />
-    <meta name="author" content="OmniTasker Team" />
+    <meta name="author" content="OmniTasker" />
     <meta name="theme-color" content="#020617" />
 
     <!-- Canonical -->
@@ -42,10 +42,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
-    <!-- Google AdSense Verification & Script (No manual ad units enabled until ADS_ENABLED=true) -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2706184219839816" crossorigin="anonymous"></script>
+    <!-- Google AdSense script is intentionally NOT loaded here while ADS_ENABLED=false (see src/config/siteConfig.js and src/components/layout/AdSlot.jsx) -->
 
-    <!-- Structured Data: WebSite -->
+    <!-- Structured Data: WebSite & Organization -->
     <script type="application/ld+json" data-seo-schema="base">
     {
       "@context": "https://schema.org",
@@ -59,6 +58,16 @@
         "target": "https://omnitasker.co.in/?q={search_term_string}",
         "query-input": "required name=search_term_string"
       }
+    }
+    </script>
+    <script type="application/ld+json" data-seo-schema="org">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "OmniTasker",
+      "url": "https://omnitasker.co.in/",
+      "email": "omnitasker98@gmail.com",
+      "description": "Independent browser-based utility site built for Indian students, job applicants, small businesses, and developers."
     }
     </script>
   </head>

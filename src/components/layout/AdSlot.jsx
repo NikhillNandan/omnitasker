@@ -2,11 +2,28 @@ import { useEffect, useRef } from 'react'
 import { ADS_ENABLED, ADSENSE_CLIENT } from '../../config/siteConfig'
 
 /**
+ * Loads the Google AdSense script dynamically ONLY when ADS_ENABLED is true.
+ * Guarantees zero third-party ad requests while the site is awaiting approval.
+ */
+function ensureAdSenseScriptLoaded() {
+  if (typeof document === 'undefined' || !ADS_ENABLED) return
+  if (document.querySelector('script[data-adsense-loader="true"]')) return
+  const script = document.createElement('script')
+  script.async = true
+  script.crossOrigin = 'anonymous'
+  script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`
+  script.setAttribute('data-adsense-loader', 'true')
+  document.head.appendChild(script)
+}
+
+/**
  * AdSlot — Reusable, CLS-safe Google AdSense container.
  *
  * Disabled globally behind SITE_CONFIG.ADS_ENABLED (currently false).
- * When disabled, returns null so no empty dashed boxes appear during review.
+ * When disabled:
+ * - Neither the AdSense script nor any ad container is rendered.
  * When enabled after AdSense approval:
+ * - Loads adsbygoogle.js once
  * - Reserves exact minimum height to prevent Cumulative Layout Shift (CLS)
  * - Labels container clearly as "Advertisement" to avoid accidental clicks
  * - Never place more than 3 AdSlot instances on a page
@@ -33,7 +50,6 @@ const SLOT_VARIANTS = {
     adHeight: '280px',
     format: 'rectangle',
   },
-  // Legacy alias kept for compatibility with existing imports
   downloadZone: {
     container: 'w-full max-w-[728px] mx-auto min-h-[112px]',
     adHeight: '90px',
@@ -50,7 +66,9 @@ export default function AdSlot({
   const initializedRef = useRef(false)
 
   useEffect(() => {
-    if (!ADS_ENABLED || !adSlotId || initializedRef.current) return
+    if (!ADS_ENABLED) return
+    ensureAdSenseScriptLoaded()
+    if (!adSlotId || initializedRef.current) return
     try {
       ;(window.adsbygoogle = window.adsbygoogle || []).push({})
       initializedRef.current = true
@@ -59,7 +77,6 @@ export default function AdSlot({
     }
   }, [adSlotId])
 
-  // Stay completely hidden until site is approved and ADS_ENABLED is flipped to true
   if (!ADS_ENABLED) {
     return null
   }
@@ -86,4 +103,3 @@ export default function AdSlot({
     </aside>
   )
 }
-

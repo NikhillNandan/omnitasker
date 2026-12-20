@@ -4,6 +4,8 @@ import { BLOG_BATCH_3 } from './articlesBatch3.js'
 import { BLOG_BATCH_4 } from './articlesBatch4.js'
 import { BLOG_BATCH_5 } from './articlesBatch5.js'
 import { ARTICLE_EXPANSIONS } from './articleExpansions.js'
+import { ARTICLE_DEEP_DIVES, EXAM_META_OVERRIDES } from './articleDeepDive.js'
+import { PRIORITY_EXTRAS } from './priorityExtras.js'
 
 const RAW_ARTICLES = [
   ...BLOG_BATCH_1,
@@ -14,11 +16,14 @@ const RAW_ARTICLES = [
 ]
 
 export const ALL_ARTICLES = RAW_ARTICLES.map((article) => {
-  const extraSections = ARTICLE_EXPANSIONS[article.slug]
-  if (!extraSections || !extraSections.length) return article
+  const extraSections = ARTICLE_EXPANSIONS[article.slug] || []
+  const deepSections = ARTICLE_DEEP_DIVES[article.slug] || []
+  const prioritySections = PRIORITY_EXTRAS[article.slug] || []
+  const metaOverride = EXAM_META_OVERRIDES[article.slug] || {}
   return {
     ...article,
-    sections: [...article.sections, ...extraSections],
+    ...metaOverride,
+    sections: [...article.sections, ...extraSections, ...deepSections, ...prioritySections],
   }
 })
 

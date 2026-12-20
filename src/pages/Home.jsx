@@ -540,7 +540,62 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Featured Practical Guides Section */}
+      {/* Popular Exam Guides Section */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 pb-3 border-b border-white/10">
+          <div>
+            <span className="text-xs font-bold text-amber-400 uppercase tracking-widest">
+              Verified Reference Checklists
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-100 mt-1">
+              Popular Exam Guides
+            </h2>
+            <p className="text-slate-400 text-xs sm:text-sm mt-1">
+              Practical upload walkthroughs with official portal links—always double-check the latest notification PDF.
+            </p>
+          </div>
+          <Link
+            to="/govt-exam-photo-resizer"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-300 hover:text-amber-200 transition-colors shrink-0"
+          >
+            <span>Open Exam Photo Resizer</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {[
+            { slug: 'ssc-cgl-chsl-photo-signature-requirements', tag: 'SSC', title: 'SSC CGL & CHSL Photo & Signature Guide', desc: 'Live capture tips on ssc.gov.in and 10–20 KB signature rules.' },
+            { slug: 'upsc-otr-photo-signature-guidelines', tag: 'UPSC', title: 'UPSC OTR Photo & Triple Signature Guide', desc: 'White background, optional Name/Date strip, and triple signature.' },
+            { slug: 'ibps-sbi-bank-photo-signature-declaration-guide', tag: 'Banking', title: 'IBPS & SBI 4-Slot Upload Guide', desc: 'Photo, signature, left thumb impression & handwritten declaration.' },
+            { slug: 'gate-exam-photo-signature-requirements', tag: 'GATE 2027', title: 'GATE 2027 Photo & Signature Specs', desc: 'IIT Madras pixel ranges, aspect ratios, and face coverage check.' },
+            { slug: 'neet-ug-photo-postcard-signature-guide', tag: 'NTA', title: 'NEET UG Passport & 4"×6" Postcard Guide', desc: 'Passport uploads, postcard admit card prints & signature sizing.' },
+            { slug: 'pan-card-and-indian-passport-photo-size-guide', tag: 'ID Docs', title: 'PAN Card & Indian Passport Photo Guide', desc: 'NSDL/UTIITSL differences and ICAO 35×45 mm passport specs.' },
+          ].map((item) => (
+            <Link
+              key={item.slug}
+              to={`/blog/${item.slug}`}
+              className="glass-card p-5 border border-white/10 hover:border-amber-500/40 transition-all group flex flex-col justify-between gap-3"
+            >
+              <div className="space-y-2">
+                <span className="inline-block text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300">
+                  {item.tag}
+                </span>
+                <h3 className="font-display font-bold text-base text-slate-100 group-hover:text-amber-200 transition-colors leading-snug">
+                  {item.title}
+                </h3>
+                <p className="text-xs text-slate-400 leading-relaxed">{item.desc}</p>
+              </div>
+              <span className="text-xs font-semibold text-slate-300 group-hover:text-amber-300 inline-flex items-center gap-1">
+                <span>Read exam guide</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Featured Practical Guides Section (Latest 6 Blog Posts) */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 pb-3 border-b border-white/10">
           <div>
@@ -551,7 +606,7 @@ export default function Home() {
               Latest Practical Guides
             </h2>
             <p className="text-slate-400 text-xs sm:text-sm mt-1">
-              20 original walkthroughs for Indian exam uploads, PDFs, UPI QR codes, and privacy.
+              Our 6 most recent walkthroughs for exam uploads, PDFs, UPI QR codes, and browser privacy.
             </p>
           </div>
           <Link
@@ -564,29 +619,35 @@ export default function Home() {
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {ALL_ARTICLES.slice(0, 6).map((article) => (
-            <Link
-              key={article.slug}
-              to={`/blog/${article.slug}`}
-              className="glass-card p-5 border border-white/10 hover:border-emerald-500/40 transition-all group flex flex-col justify-between gap-3"
-            >
-              <div className="space-y-2">
-                <span className="inline-block text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">
-                  {article.category}
+          {[...ALL_ARTICLES]
+            .sort((a, b) => (b.publishedDate || '').localeCompare(a.publishedDate || ''))
+            .slice(0, 6)
+            .map((article) => (
+              <Link
+                key={article.slug}
+                to={`/blog/${article.slug}`}
+                className="glass-card p-5 border border-white/10 hover:border-emerald-500/40 transition-all group flex flex-col justify-between gap-3"
+              >
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-block text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">
+                      {article.category}
+                    </span>
+                    <span className="text-[10px] text-slate-500">{article.publishedDate}</span>
+                  </div>
+                  <h3 className="font-display font-bold text-base text-slate-100 group-hover:text-emerald-300 transition-colors leading-snug">
+                    {article.title}
+                  </h3>
+                  <p className="text-xs text-slate-400 leading-relaxed line-clamp-2">
+                    {article.excerpt}
+                  </p>
+                </div>
+                <span className="text-xs font-semibold text-slate-300 group-hover:text-emerald-300 inline-flex items-center gap-1">
+                  <span>Read guide</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </span>
-                <h3 className="font-display font-bold text-base text-slate-100 group-hover:text-emerald-300 transition-colors leading-snug">
-                  {article.title}
-                </h3>
-                <p className="text-xs text-slate-400 leading-relaxed line-clamp-2">
-                  {article.excerpt}
-                </p>
-              </div>
-              <span className="text-xs font-semibold text-slate-300 group-hover:text-emerald-300 inline-flex items-center gap-1">
-                <span>Read guide</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </span>
-            </Link>
-          ))}
+              </Link>
+            ))}
         </div>
       </section>
 

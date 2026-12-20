@@ -15,7 +15,7 @@ export const BLOG_BATCH_5 = [
     category: 'Image Guides',
     publishedDate: '2026-12-03',
     updatedDate: '2026-12-08',
-    author: 'OmniTasker Team',
+    author: 'OmniTasker',
     readTime: '6 min read',
     excerpt:
       'Stop letting social apps chop off your headlines or blur your thumbnails. Keep these reliable pixel dimensions handy and resize cleanly in seconds.',
@@ -108,7 +108,7 @@ export const BLOG_BATCH_5 = [
     category: 'Image Guides',
     publishedDate: '2026-12-06',
     updatedDate: '2026-12-08',
-    author: 'OmniTasker Team',
+    author: 'OmniTasker',
     readTime: '6 min read',
     excerpt:
       'The simple math linking centimetres, DPI, and pixels—so you can convert any exam notification requirement accurately in seconds.',
@@ -189,7 +189,7 @@ export const BLOG_BATCH_5 = [
     category: 'Govt Exams',
     publishedDate: '2026-12-09',
     updatedDate: '2026-12-14',
-    author: 'OmniTasker Team',
+    author: 'OmniTasker',
     readTime: '6 min read',
     excerpt:
       'Why NSDL, UTIITSL, and Passport Seva have completely different pixel and DPI limits—and how to verify the exact upload box requirement before submitting.',
@@ -211,9 +211,9 @@ export const BLOG_BATCH_5 = [
         table: {
           headers: ['Service', 'Document', 'Common Spec (Verify Portal)', 'Notes'],
           rows: [
-            ['Protean / NSDL PAN', 'Photo & Signature', 'Check portal (commonly 200 DPI, small JPEG under 50 KB)', 'White background photo; black ink signature on white paper.'],
-            ['UTIITSL PAN', 'Photo & Signature', 'Check portal (photo commonly 213×213 px @ 300 DPI / <30 KB; sign smaller KB)', 'Very strict on pixel exactness & file size caps.'],
-            ['Passport Seva (India)', 'Passport / Visa Photo', 'Check passportindia.gov.in / VFS notice (commonly 2"×2" / 35×45 mm)', 'Plain white background, neutral expression, no shadows or glare.'],
+            ['Protean / NSDL PAN', 'Photo & Signature', 'Photo: 3.5×2.5 cm (~197×276 px @200 DPI) | Sign: 4.5×2 cm (~354×157 px @200 DPI)', 'Typically max 20–50 KB depending on submission mode (eSign/e-KYC up to 50 KB).'],
+            ['UTIITSL PAN', 'Photo & Signature', 'Photo: 213×213 px @300 DPI | Sign: ~400×200 to 531×236 px (600 DPI B&W)', 'Photo typically under 30 KB; signature typically under 60 KB.'],
+            ['Passport Seva (India — ICAO)', 'Passport Photo', '35 × 45 mm (630 × 810 px)', 'Typically 10 KB – 250 KB JPEG. White background, face 80–85%, NO spectacles.'],
           ],
         },
       },
@@ -277,7 +277,7 @@ export const BLOG_BATCH_5 = [
     category: 'Govt Exams',
     publishedDate: '2026-12-12',
     updatedDate: '2026-12-16',
-    author: 'OmniTasker Team',
+    author: 'OmniTasker',
     readTime: '7 min read',
     excerpt:
       'Build one clean, well-organised master folder of scans once—and finish every UPSC, SSC, Banking, Railway, or State PSC form calmly from home.',

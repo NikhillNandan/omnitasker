@@ -119,7 +119,7 @@ export default function Contact() {
       '@type': 'ContactPage',
       name: 'Contact OmniTasker',
       url: 'https://omnitasker.co.in/contact',
-      description: 'Contact the OmniTasker Team via form or email at omnitasker98@gmail.com.',
+      description: 'Contact OmniTasker via form or email at omnitasker98@gmail.com.',
       inLanguage: 'en-IN',
     },
     {
@@ -136,7 +136,7 @@ export default function Contact() {
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-fade-in text-slate-300">
       <SEO
         title="Contact OmniTasker – Support, Bug Reports & Suggestions"
-        description="Get in touch with the OmniTasker Team for technical help, exam notice corrections, feedback, or partnership inquiries at omnitasker98@gmail.com."
+        description="Get in touch with OmniTasker for technical help, exam notice corrections, feedback, or inquiries at omnitasker98@gmail.com."
         canonicalPath="/contact"
         schema={schemas}
       />

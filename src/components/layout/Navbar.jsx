@@ -10,6 +10,7 @@ import {
   Sparkles,
   Wrench,
   BookOpen,
+  ShieldCheck,
 } from 'lucide-react'
 
 const TOOL_GROUPS = [
@@ -31,7 +32,7 @@ const TOOL_GROUPS = [
       { name: 'Word to PDF', desc: 'Clean print-ready A4 PDF export', path: '/word-to-pdf' },
       { name: 'Excel / CSV to PDF', desc: 'Multi-sheet table PDF reports', path: '/excel-to-pdf' },
       { name: 'Images to PDF Maker', desc: 'Combine photos into an A4 PDF', path: '/pdf-maker' },
-      { name: 'PDF Compressor', desc: 'Shrink PDFs for email & portals', path: '/pdf-compressor' },
+      { name: 'PDF Compressor', desc: 'Pack metadata & object streams locally', path: '/pdf-compressor' },
       { name: 'Merge PDF Files', desc: 'Reorder & join PDFs without quality loss', path: '/merge-pdf' },
     ],
   },
@@ -45,20 +46,31 @@ const TOOL_GROUPS = [
   },
 ]
 
+const POLICY_LINKS = [
+  { name: 'Privacy Policy', desc: 'Client-side privacy, cookies & DPDP Act', path: '/privacy-policy' },
+  { name: 'Terms of Service', desc: 'Usage rules, ownership & warranties', path: '/terms-of-service' },
+  { name: 'Disclaimer', desc: 'Independent site & official exam notice policy', path: '/disclaimer' },
+]
+
 const ALL_TOOL_PATHS = TOOL_GROUPS.flatMap((g) => g.items.map((i) => i.path))
+const ALL_POLICY_PATHS = POLICY_LINKS.map((p) => p.path)
 
 export default function Navbar() {
   const [toolsOpen, setToolsOpen] = useState(false)
+  const [policiesOpen, setPoliciesOpen] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const navRef = useRef(null)
-  const timeoutRef = useRef(null)
+  const toolsTimeoutRef = useRef(null)
+  const policiesTimeoutRef = useRef(null)
   const location = useLocation()
 
   const isToolActive = ALL_TOOL_PATHS.includes(location.pathname)
+  const isPolicyActive = ALL_POLICY_PATHS.includes(location.pathname)
   const isBlogActive = location.pathname.startsWith('/blog')
 
   useEffect(() => {
     setToolsOpen(false)
+    setPoliciesOpen(false)
     setMobileMenuOpen(false)
   }, [location.pathname])
 
@@ -66,11 +78,13 @@ export default function Navbar() {
     const handleOutsideClick = (e) => {
       if (navRef.current && !navRef.current.contains(e.target)) {
         setToolsOpen(false)
+        setPoliciesOpen(false)
       }
     }
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         setToolsOpen(false)
+        setPoliciesOpen(false)
         setMobileMenuOpen(false)
       }
     }
@@ -79,17 +93,29 @@ export default function Navbar() {
     return () => {
       document.removeEventListener('mousedown', handleOutsideClick)
       document.removeEventListener('keydown', handleKeyDown)
-      if (timeoutRef.current) clearTimeout(timeoutRef.current)
+      if (toolsTimeoutRef.current) clearTimeout(toolsTimeoutRef.current)
+      if (policiesTimeoutRef.current) clearTimeout(policiesTimeoutRef.current)
     }
   }, [])
 
-  const openDropdown = () => {
-    if (timeoutRef.current) clearTimeout(timeoutRef.current)
+  const openTools = () => {
+    if (toolsTimeoutRef.current) clearTimeout(toolsTimeoutRef.current)
+    setPoliciesOpen(false)
     setToolsOpen(true)
   }
 
-  const closeDropdownDelayed = () => {
-    timeoutRef.current = setTimeout(() => setToolsOpen(false), 160)
+  const closeToolsDelayed = () => {
+    toolsTimeoutRef.current = setTimeout(() => setToolsOpen(false), 160)
+  }
+
+  const openPolicies = () => {
+    if (policiesTimeoutRef.current) clearTimeout(policiesTimeoutRef.current)
+    setToolsOpen(false)
+    setPoliciesOpen(true)
+  }
+
+  const closePoliciesDelayed = () => {
+    policiesTimeoutRef.current = setTimeout(() => setPoliciesOpen(false), 160)
   }
 
   return (
@@ -127,7 +153,7 @@ export default function Navbar() {
               to="/"
               end
               className={({ isActive }) =>
-                `px-3.5 py-2 rounded-xl text-sm font-medium transition-colors ${
+                `px-3 py-2 rounded-xl text-sm font-medium transition-colors ${
                   isActive ? 'text-white bg-white/10' : 'text-slate-300 hover:text-white hover:bg-white/5'
                 }`
               }
@@ -135,18 +161,21 @@ export default function Navbar() {
               Home
             </NavLink>
 
-            {/* Unified Tools Dropdown */}
+            {/* Unified Tools Dropdown (all 12 tools) */}
             <div
               className="relative"
-              onMouseEnter={openDropdown}
-              onMouseLeave={closeDropdownDelayed}
+              onMouseEnter={openTools}
+              onMouseLeave={closeToolsDelayed}
             >
               <button
                 type="button"
                 aria-expanded={toolsOpen}
                 aria-haspopup="menu"
-                onClick={() => setToolsOpen((v) => !v)}
-                className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
+                onClick={() => {
+                  setPoliciesOpen(false)
+                  setToolsOpen((v) => !v)
+                }}
+                className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
                   isToolActive || toolsOpen
                     ? 'text-white bg-white/10'
                     : 'text-slate-300 hover:text-white hover:bg-white/5'
@@ -203,7 +232,7 @@ export default function Navbar() {
 
             <NavLink
               to="/blog"
-              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium transition-colors ${
+              className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium transition-colors ${
                 isBlogActive ? 'text-white bg-white/10' : 'text-slate-300 hover:text-white hover:bg-white/5'
               }`}
             >
@@ -214,7 +243,7 @@ export default function Navbar() {
             <NavLink
               to="/about"
               className={({ isActive }) =>
-                `px-3.5 py-2 rounded-xl text-sm font-medium transition-colors ${
+                `px-3 py-2 rounded-xl text-sm font-medium transition-colors ${
                   isActive ? 'text-white bg-white/10' : 'text-slate-300 hover:text-white hover:bg-white/5'
                 }`
               }
@@ -225,13 +254,67 @@ export default function Navbar() {
             <NavLink
               to="/contact"
               className={({ isActive }) =>
-                `px-3.5 py-2 rounded-xl text-sm font-medium transition-colors ${
+                `px-3 py-2 rounded-xl text-sm font-medium transition-colors ${
                   isActive ? 'text-white bg-white/10' : 'text-slate-300 hover:text-white hover:bg-white/5'
                 }`
               }
             >
               Contact
             </NavLink>
+
+            {/* Policies Dropdown (Privacy, Terms, Disclaimer) */}
+            <div
+              className="relative"
+              onMouseEnter={openPolicies}
+              onMouseLeave={closePoliciesDelayed}
+            >
+              <button
+                type="button"
+                aria-expanded={policiesOpen}
+                aria-haspopup="menu"
+                onClick={() => {
+                  setToolsOpen(false)
+                  setPoliciesOpen((v) => !v)
+                }}
+                className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
+                  isPolicyActive || policiesOpen
+                    ? 'text-white bg-white/10'
+                    : 'text-slate-300 hover:text-white hover:bg-white/5'
+                }`}
+              >
+                <ShieldCheck className="w-3.5 h-3.5 text-slate-400" />
+                <span>Policies</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                    policiesOpen ? 'rotate-180 text-brand-400' : 'text-slate-400'
+                  }`}
+                />
+              </button>
+
+              {policiesOpen && (
+                <div
+                  role="menu"
+                  className="absolute top-full right-0 mt-2 w-64 rounded-2xl bg-slate-900 border border-slate-700/80 shadow-2xl shadow-black/90 p-2.5 z-50 space-y-1 ring-1 ring-white/10"
+                >
+                  {POLICY_LINKS.map((item) => (
+                    <Link
+                      key={item.path}
+                      to={item.path}
+                      role="menuitem"
+                      onClick={() => setPoliciesOpen(false)}
+                      className={`block p-2.5 rounded-xl transition-colors ${
+                        location.pathname === item.path
+                          ? 'bg-brand-500/20 border border-brand-500/40 text-white'
+                          : 'hover:bg-slate-800 text-slate-200 border border-transparent'
+                      }`}
+                    >
+                      <div className="text-xs font-semibold leading-snug">{item.name}</div>
+                      <div className="text-[11px] text-slate-400 mt-0.5">{item.desc}</div>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
           </nav>
 
           {/* Right CTA + Mobile Toggle */}

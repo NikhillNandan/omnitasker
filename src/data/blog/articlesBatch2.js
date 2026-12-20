@@ -15,7 +15,7 @@ export const BLOG_BATCH_2 = [
     category: 'Govt Exams',
     publishedDate: '2026-10-29',
     updatedDate: '2026-12-08',
-    author: 'OmniTasker Team',
+    author: 'OmniTasker',
     readTime: '6 min read',
     excerpt:
       'GATE focuses heavily on aspect ratio and face coverage rather than just KB size. Here is how to prepare both files cleanly on the first attempt.',
@@ -33,9 +33,9 @@ export const BLOG_BATCH_2 = [
         ],
       },
       {
-        heading: 'GATE photograph guidelines: focus on face coverage and lighting',
+        heading: 'GATE 2027 photograph guidelines (IIT Madras): exact range & lighting',
         paragraphs: [
-          'Across recent GATE brochures, the photograph upload typically follows a standard 3.5 cm × 4.5 cm (portrait) aspect ratio in JPEG/JPG format with a plain white or very light background. The face usually needs to occupy roughly 60% to 70% of the total image area—meaning the camera should frame you from the top of the head (with a small gap above hair) down to just below the shoulders.',
+          'For GATE 2027 (organised by IIT Madras at gate2027.iitm.ac.in), the official photograph requirements specify a JPEG/JPG passport-style photo (3.5 cm × 4.5 cm) between **5 KB and 600 KB**, with pixel resolution from **200 × 260 px (min) to 530 × 690 px (max)** and width-to-height aspect ratio between **0.66 and 0.89**. The face must cover roughly **60% to 70%** of the image area on a plain white background.',
         ],
         bullets: [
           'Face straight forward toward the lens with both eyes open and neutral expression; no tilted heads or selfies.',
@@ -45,10 +45,10 @@ export const BLOG_BATCH_2 = [
         ],
       },
       {
-        heading: 'GATE signature guidelines: getting the wide rectangular ratio right',
+        heading: 'GATE 2027 signature guidelines: exact range & aspect ratio',
         paragraphs: [
-          'GATE is famously strict about signature aspect ratios—recent brochures commonly require a wide horizontal rectangle (often an aspect ratio between roughly 1:2.75 and 1:3.75, such as 560 × 160 px or similar proportions specified in your active brochure). If you snap a full vertical A4 sheet with your signature floating in the middle, GOAPS will flag it as defective.',
-          'Sign in black or dark blue ink inside a neat rectangular box drawn gently with a pencil on blank white paper (keep your ink well inside the drawn border so you can crop out the pencil lines completely). Write naturally in running handwriting rather than capital letters.',
+          'GATE 2027 specifies a JPEG/JPG signature between **3 KB and 300 KB**, with resolution from **250 × 80 px (min) to 580 × 180 px (max)**. The height-to-width aspect ratio must be **1 : R where R is between 2.75 and 3.75**, and after cropping the signature should cover **70% to 80%** of the frame. Capital-letter-only signatures, digital/typed signatures, or initials are rejected.',
+          'Sign in black or dark blue ink inside a neat rectangular box drawn gently with a pencil on blank white paper (keep your ink well inside the drawn border so you can crop out the pencil lines completely). Write naturally in running handwriting.',
         ],
       },
       {
@@ -115,7 +115,7 @@ export const BLOG_BATCH_2 = [
     category: 'Govt Exams',
     publishedDate: '2026-11-02',
     updatedDate: '2026-12-08',
-    author: 'OmniTasker Team',
+    author: 'OmniTasker',
     readTime: '6 min read',
     excerpt:
       'Why NEET UG asks for both a passport photo and a 4"×6" postcard photo—and how to prepare every NTA file without rushing at the last minute.',
@@ -141,9 +141,9 @@ export const BLOG_BATCH_2 = [
           headers: ['Document', 'Common Aspect / Size', 'Common File Size', 'Practical Tip'],
           rows: [
             ['Passport Photo', '3.5 cm × 4.5 cm (verify bulletin)', 'Typically 10 KB – 200 KB', 'JPG/JPEG, white background, roughly 80% face with both ears visible.'],
-            ['Postcard Photo', '4" × 6" (2:3 ratio, verify bulletin)', 'Typically 10 KB – 200 KB', 'Generate from the exact same uncropped photo as the passport shot.'],
-            ['Signature', 'Horizontal landscape box', 'Typically 4 KB – 30 KB', 'Black ink on plain white paper, running handwriting.'],
-            ['Finger / Thumb Impressions', 'Check active session bulletin', 'Check active session bulletin', 'Lightly inked on white paper so ridges stay clear, never smudged.'],
+            ['Postcard Photo', '4" × 6" physical colour print (10.16×15.24 cm)', 'High-res print for Admit Card proforma', 'Verify active bulletin whether online upload is also requested in your session.'],
+            ['Signature', 'Horizontal landscape box', 'Typically 10 KB – 100 KB (verify bulletin)', 'Black or blue ink on plain white paper, running handwriting.'],
+            ['Left-Hand Thumb Impression', 'Check active session bulletin', 'Typically 50 KB – 200 KB (verify bulletin)', 'Lightly inked on white paper so ridges stay clear, never smudged.'],
           ],
         },
       },
@@ -164,7 +164,7 @@ export const BLOG_BATCH_2 = [
           },
           {
             title: 'Prepare signature and supporting PDFs',
-            desc: 'Resize your black-ink signature carefully (stay comfortably inside the 4–30 KB or current bulletin range) and compress Class 10/category certificates under the PDF limit using our PDF Compressor.',
+            desc: 'Resize your signature carefully (typically 10–100 KB in recent NTA bulletins—always verify the active PDF) and compress Class 10/category certificates under the PDF limit (commonly 50–300 KB for JEE Main Class 10 certificates) using our PDF Compressor if needed.',
           },
         ],
       },
@@ -216,7 +216,7 @@ export const BLOG_BATCH_2 = [
     category: 'PDF Guides',
     publishedDate: '2026-11-05',
     updatedDate: '2026-12-08',
-    author: 'OmniTasker Team',
+    author: 'OmniTasker',
     readTime: '6 min read',
     excerpt:
       'Understand why PDFs behave differently from Word documents, how to convert text-based PDFs cleanly in your browser, and quick Word cleanup tricks that fix messy line breaks.',
@@ -312,7 +312,7 @@ export const BLOG_BATCH_2 = [
     category: 'PDF Guides',
     publishedDate: '2026-11-08',
     updatedDate: '2026-12-08',
-    author: 'OmniTasker Team',
+    author: 'OmniTasker',
     readTime: '6 min read',
     excerpt:
       'Why sending a .docx resume risks broken spacing on a recruiter’s laptop—and how to prepare clean, ATS-friendly, print-ready A4 PDFs.',
